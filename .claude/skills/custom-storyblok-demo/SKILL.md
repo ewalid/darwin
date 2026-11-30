@@ -167,6 +167,20 @@ hero rebuilt instead of reused. Do these up front:
    - Run the URL matrix for routing, including the editor's translation path
      `<lang>/<full_slug>`.
    - Run the block × theme contrast matrix and a 375px width check.
+   - **Layout modifier classes use `block--layout` (double dash), never
+     `block-layout`.** A single-dash modifier can equal an inner element's
+     class (layout `text` → `ex-hero-text`, which was also the hero's text
+     column), and every layout rule then leaks into every instance: all heroes
+     got centred buttons. It bit twice in one build (before/after table, hero)
+     before being fixed at the root. At close-out, scan every rendered page of
+     the component library for a class that is on a section AND on an element
+     inside a section; the result must be empty.
+   - **Scripted `schema push` must pass `--no-migrations`.** Removing or
+     renaming a field is a "breaking change", and the CLI then asks
+     interactively whether to scaffold migrations. Without a TTY it exits
+     having pushed nothing while printing a normal-looking summary. Follow
+     every scripted push with a `--dry-run` and check nothing is left to
+     update.
    - Re-read the space settings at the end.
    - Run `vercel deploy` with a 5-minute timeout or in the background (the
      2-minute default cuts it off).
