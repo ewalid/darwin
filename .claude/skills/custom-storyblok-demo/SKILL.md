@@ -114,7 +114,12 @@ block runs before the kickoff checklist, in this order:
    it off in the space settings (local memory has the exact menu); ask at
    kickoff, because it surfaces only at Visual Editor verification otherwise
    (2026-11-30: domain and environments re-read correct, editor still on the
-   shared frontend).
+   shared frontend). **Turning example mode off resets the space settings to
+   their seeded values** (domain back to the `*.me.storyblok.com` stub,
+   environments emptied, seeded languages and `use_translated_stories` back).
+   So when the operator says it is off: re-PUT domain, environments and
+   languages, wait ~60s, re-read, republish one story for the CDN cache, and
+   only then open the editor.
 
 ## Kickoff checklist — one message, then build
 
