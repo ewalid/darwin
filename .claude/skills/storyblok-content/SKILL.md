@@ -330,9 +330,13 @@ undocumented, verified 2026-11-04):**
   name, description, parent_id}}`. A taxonomy is a term with
   `parent_id: null`; terms are its children, sub-terms nest further.
   `GET /taxonomy_terms/{id}` returns `children`. Rate limit 6 req/s: throttle.
-- Block scope: `GET /components/{id}/taxonomy_terms`. Linking was done in
-  the Block Library → block → Taxonomy tab (Scope, Taxonomy, Maximum allowed
-  terms); each "Add" saves immediately, no Save needed.
+- Block scope: `GET /components/{id}/taxonomy_terms` lists it, and
+  `POST /components/{id}/taxonomy_terms` with `{"taxonomy_term_id": <root id>}`
+  links a taxonomy to a block (verified 2026-11-30; it is the API form of
+  Block Library → block → Taxonomy tab → Add). Link before assigning: an
+  unlinked taxonomy makes `assign_taxonomies` return 422
+  `taxonomy_not_assigned`. Put the link in the taxonomy script so it is
+  reproducible.
 - Assign to a story: `PUT /stories/{id}/assign_taxonomies` with
   `{"story": {"taxonomy_term_ids": [...]}}`. It replaces the whole set.
   `PUT /stories/{id}` with `taxonomy_terms`/`taxonomy_term_ids` is silently
@@ -389,6 +393,12 @@ undocumented, verified 2026-11-04):**
   `publish`, and tell them the draft now also carries your change. Re-running
   a full content script would have silently reverted their edits (they had
   removed a hero and a section in the editor the same night).
+  One exception, checked rather than assumed: a freshly seeded demo space can
+  leave a story with `unpublished_changes` whose `updated_at` equals the
+  space's provisioning instant to the millisecond (same stamp on other seeded
+  stories, e.g. site-config). That is the provisioning job, not a person.
+  Compare draft vs published, name it in the report, and only then overwrite,
+  keyed on that exact timestamp (2026-11-30).
 - **Never accept a proxy for the surface a claim is about.** An HTTP
   200 proves nothing on a client-rendered frontend — every route returns
   200 with an empty shell, so a status code once stood in as evidence a

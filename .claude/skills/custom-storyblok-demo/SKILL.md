@@ -105,6 +105,16 @@ block runs before the kickoff checklist, in this order:
    desktop/mobile icons) and hard-refresh." And ask them to log in **inside
    the browser pane** (it has its own session, separate from their browser),
    so the editor can actually be checked (guardrail 12).
+   **Also say, in the same message, whether the space is in demo/example mode.**
+   A space created from the demo-environment flow opens the editor with a
+   "You are in a demo space" banner (`isDemoSpace=true`), and while that mode
+   is on the preview iframe is forced onto the shared starter frontend
+   (`token` + `path` in its URL), whatever `domain` and `environments` say. No
+   location dropdown appears, and custom blocks 500 there. The operator turns
+   it off in the space settings (local memory has the exact menu); ask at
+   kickoff, because it surfaces only at Visual Editor verification otherwise
+   (2026-11-30: domain and environments re-read correct, editor still on the
+   shared frontend).
 
 ## Kickoff checklist — one message, then build
 
