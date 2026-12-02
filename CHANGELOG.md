@@ -6,6 +6,7 @@ Session-level narrative detail lives in `memory.md` (local-only, git-ignored);
 this file is the short, skimmable, **name-free** "what changed and when" record
 that is safe to share with colleagues. Update it alongside any `improve:` commit.
 
+- 2026-12-02 — custom-storyblok-demo: the component contract (image-or-video media, rich text, help text) now explicitly covers the Path A starter blocks a demo reuses, not only the blocks Darwin builds.
 - 2026-11-30 — improve: custom-storyblok-demo: section layout modifiers use `block--layout` (a single-dash modifier collided with an inner element class and leaked layout CSS into every instance, twice in one build); close-out scans the component library for section/inner class collisions; scripted `schema push` passes `--no-migrations` and is checked with a dry-run, because a breaking change otherwise prompts and silently pushes nothing.
 - 2026-11-30 — improve: custom-storyblok-demo: turning a space's example mode off resets its settings (domain, environments, languages, translated stories) to the seeded values; re-apply and re-read before opening the editor.
 - 2026-11-30 — improve: storyblok-content: native Taxonomy block scope can be linked by API (`POST /components/{id}/taxonomy_terms`), required before `assign_taxonomies`; a seeded space's provisioning-time draft is distinguishable from a human draft by its timestamp. custom-storyblok-demo: ask at kickoff whether the space is in demo/example mode, which forces the editor onto the shared starter frontend regardless of domain and environments.

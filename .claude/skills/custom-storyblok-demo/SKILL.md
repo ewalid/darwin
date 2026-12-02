@@ -166,6 +166,14 @@ hero rebuilt instead of reused. Do these up front:
    set as the block's default),
    help text on every option, theme colour roles (see "Standing build
    defaults").
+   **On Path A this covers the starter blocks the demo leans on, not only
+   the blocks you build.** List the starter blocks the seeded pages use
+   (hero, banner, image + text…) and check each against the contract in the
+   same push: one image-or-video `media` field (additive, old fields kept as
+   a labelled fallback, existing content copied in), rich text, help text.
+   (2026-12-02: the new blocks met the contract, but the starter banner kept
+   separate image and video fields and the hero took images only, until the
+   operator asked on demo day.)
 5. **Verification mechanics:**
    - Navigate with a cache-buster (`?v=n`) after each deploy. A stale bundle
      looks exactly like a failed fix.
