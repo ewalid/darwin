@@ -417,8 +417,13 @@ while Darwin works — by the time the token is needed (step 6), it's ready.
         aspect ratio; don't rely on `h-full` alone.
       - **Dynamic `:is` needs a resolved component, not a string.**
         `<component :is="'NuxtLink'">` renders a dead `<nuxtlink>` tag with no
-        `href`. Use `resolveComponent('NuxtLink')` (or real `<NuxtLink>` /
-        `<div>` branches). Same for any component name passed to `:is`.
+        `href`. Import it: `import { NuxtLink } from '#components'` and pass
+        that object (or use real `<NuxtLink>` / `<div>` branches).
+        `resolveComponent('NuxtLink')` is NOT enough in a Nuxt build with
+        lazily auto-imported components: it returned the string and five
+        blocks shipped dead `<nuxtlink>` tags (2026-12-02). After any `:is`
+        switch, check the deployed DOM: `document.querySelectorAll('nuxtlink')`
+        must be empty.
       - **YouTube behind content needs cropping.** Even with `controls=0`, an
         autoplaying embed shows its title bar, play/skip buttons and logo for
         the first seconds. Size the iframe to cover its box (container
