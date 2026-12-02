@@ -204,6 +204,11 @@ skill-by-skill.)
     pointed at screenshots, after the rendered site had been checked and
     reported as fine — four separate "I can't do this myself in the CMS"
     corrections across two builds.)
+    **Resemblance is a surface too.** A demo of "their site" is judged side
+    by side against their site, not by whether its features work. Checking
+    links, filters and the editor says nothing about whether it looks like
+    them (2026-12-02, second occurrence: function verified, resemblance
+    never checked).
 
 13. **Shared working trees: stage only your own changes.** Other
     sessions or agents may be committing in the same repo at the same

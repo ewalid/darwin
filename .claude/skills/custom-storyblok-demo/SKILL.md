@@ -120,6 +120,22 @@ block runs before the kickoff checklist, in this order:
    So when the operator says it is off: re-PUT domain, environments and
    languages, wait ~60s, re-read, republish one story for the CDN cache, and
    only then open the editor.
+5. **Resemblance gate: look at their site before choosing a single block.**
+   Open the prospect's home, one product/detail page and one editorial page
+   at 1440 and 375 in Claude in Chrome (headless screenshot scripts hit
+   Cloudflare CAPTCHAs on retail sites). Write the structural delta table
+   (chrome, section order, card anatomy, page background, typography role)
+   and decide, per page type, whether the starter's blocks can draw it. For
+   a retail or commerce prospect the answer is almost always no: plan
+   customer-specific blocks (header, hero carousel, product rails, product
+   cards, PDP) from the start. Brand colours and font on starter showcase
+   blocks are NOT "mirroring their site", whatever the kickoff message
+   promised. **Hand-over is blocked** until each page type has a
+   prospect-vs-demo pair at the same width, compared by an independent
+   reviewer, and the pair is shown to the operator. (2026-12-02: a retail
+   demo shipped as tokens-on-starter-blocks after the kickoff said "mirror
+   their chrome"; the operator saw it 3.5 hours before the call. Second
+   occurrence after 2026-10-26, so it is a gate now, not a guideline.)
 
 ## Kickoff checklist — one message, then build
 
@@ -747,9 +763,10 @@ them without being asked and say in the plan that they are applied.
   hard-refresh if you see `page.liquid is missing`)"; what was verified on
   which surface; what was NOT verified (say "Visual Editor not checked by me"
   if the pane was never logged in); live beats left for the operator.
-- **Independent visual reviewer before hand-over.** A subagent that did not
-  build anything compares each home to the live site at 1440 and 375 and
-  scores it; fix its high/medium items in one batch and re-measure. On the
+- **Independent visual reviewer before hand-over (blocking, see
+  "Resemblance gate" in the first five minutes).** A subagent that did not
+  build anything compares each page type (home, detail, editorial) to the
+  live site at 1440 and 375 and scores it; fix its high/medium items in one batch and re-measure. On the
   2026-10-23 build it caught the mobile and header gaps (6/10 → fixed).
 - **Component library page** per site (and one in the group/master folder):
   every block with its main variants under numbered dividers, `noindex`. The
