@@ -491,9 +491,27 @@ weekly, 180-day retention.
 
 **Asset binaries are the gap to name first.** Layer 2 stores only references;
 binaries are covered by layer 4 (Assets Backup Script / `storyblok assets
-pull`). Whether layer 1's platform backups also cover the asset store, and
-with what retention, is not stated in the operator's text: need validation
-before answering it.
+pull`). **Platform level does cover asset files (answered 2026-12-04):**
+- Internal Backup Policy (InfoSec, approved, v1.2.0, Jul 2026): "The full
+  asset store is replicated in real-time to another account." Retention:
+  database 30 days, **S3 (assets): unlimited**. Each region is backed up only
+  within that region (EU data stays in the EU), in a different availability
+  zone. RPO near zero; full infrastructure restore 45 min.
+- Security team in Slack (Nov 2026): "Platform backups cover the full
+  database and asset files." Space restores bring assets back only if they
+  still exist in Storyblok. No contractual RPO/RTO; the SLA covers uptime.
+- This is Storyblok's disaster-recovery layer, not a self-service restore:
+  recovery from it is done by Storyblok staff, "in case of emergency".
+- **Deleted assets** go to the asset trash and can be restored by editors.
+- **Replacing an asset in place** (same URL) keeps no file history: the
+  object is overwritten and there is no version number. Restoring the old
+  file needs Storyblok's emergency recovery. Replacing the asset *in a
+  story* is covered by story version history. (Solutions team, Dec 2026.)
+- Roadmap, not committed: native "back up asset files" toggle in the S3
+  Backups app (spec in discovery, Sep 2026). Don't promise it.
+⚠️ The policy says backups stay in-region (other AZ); an older line above
+says daily backups ship to a separate region (e.g. Ireland). Use the policy
+wording; check with security before quoting either in writing.
 
 References: https://www.storyblok.com/trust-center ·
 https://www.storyblok.com/trust-center/contingency ·

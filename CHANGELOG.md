@@ -6,6 +6,7 @@ Session-level narrative detail lives in `memory.md` (local-only, git-ignored);
 this file is the short, skimmable, **name-free** "what changed and when" record
 that is safe to share with colleagues. Update it alongside any `improve:` commit.
 
+- 2026-12-04 — rfp-library: platform-level asset backup answered (real-time asset store replication, unlimited S3 retention, in-region), plus in-place asset replacement has no file history.
 - 2026-12-04 — rfp-library: operator-supplied five-layer backup & recovery answer added to `security-compliance.md`; `exit-portability.md` corrected (S3 Backups include collaborators; weekly on Premium, not daily).
 - 2026-12-02 — improve: custom-storyblok-demo: for a dynamic `:is` link, import `NuxtLink` from `#components`; `resolveComponent('NuxtLink')` returned a string in a deployed build and rendered dead `<nuxtlink>` tags. Close-out DOM check added.
 - 2026-12-02 — improve: custom-storyblok-demo: a resemblance gate in the first five minutes (look at the prospect's home, detail and editorial pages at 1440/375, write the delta table, plan customer-specific blocks before choosing starter ones); hand-over is blocked until a prospect-vs-demo pair per page type is reviewed and shown. CLAUDE.md guardrail 12: resemblance is a verification surface. Second occurrence of a demo shipping brand tokens on generic starter layouts.
