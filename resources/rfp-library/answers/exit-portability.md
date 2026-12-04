@@ -33,7 +33,10 @@ That sentence does more work than any feature list. Use it verbatim.
 
 ## ⚠️ S3 Backups app — the exclusions, named
 **Explicitly excluded: story version history, presets, space settings,
-users, and actual asset binaries.** These require the CLI/Management API
+and actual asset binaries (only asset references are stored).** Roles,
+collaborators, workflows and workflow stages, tasks, releases and scheduled
+content ARE included (operator-confirmed 2026-12-04, which corrects an
+earlier line here that listed users as excluded). These require the CLI/Management API
 path instead. Name the exclusions proactively; a prospect who discovers
 them during an exit dry-run will remember that you didn't.
 
@@ -49,8 +52,8 @@ them during an exit dry-run will remember that you didn't.
 
 ## Costs
 CLI and Management API access are **free and included, with no per-call or
-bandwidth surcharge documented.** The S3 Backups app is included with daily
-backups — **no separate licence fee, only the customer's own S3 storage
+bandwidth surcharge documented.** The S3 Backups app is included (weekly
+backups on Premium, daily on Elite, plus on-demand "Backup Now") — **no separate licence fee, only the customer's own S3 storage
 cost.** Commercial terms confirm all content/assets/schemas/configurations
 are exportable at no additional cost, with exit/migration support included.
 
@@ -60,7 +63,7 @@ capability exists today as *separable tools*, not as one documented
 end-to-end procedure. Saying so costs nothing and buys credibility; then
 propose building and dry-running one jointly before go-live:
 
-1. Provision S3 + IAM role; enable S3 Backups (daily) as the running
+1. Provision S3 + IAM role; enable S3 Backups (weekly on Premium) as the running
    structural backup of stories/schemas/datasources/roles/workflows.
 2. Schedule `assets pull` (or the Assets Backup Script) for asset binaries,
    then `components` / `datasources` / `stories pull`.

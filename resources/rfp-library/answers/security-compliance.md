@@ -442,3 +442,62 @@ cases remain", never full conformance).
 **"Not in scope of a CMS" is a legitimate and well-received classification**
 when it is paired with what the platform *does* contribute and who owns the
 rest. Three of six rows used it here without weakening the response.
+
+
+---
+# Backup & recovery — the five-layer answer (operator-supplied, 2026-12-04)
+Trust rank 1 (operator). Use this structure for any "how is our content
+backed up / can we restore" question; it was written for a prospect's
+agency mid-contract.
+
+**1. Platform-level protection (operated by Storyblok, nothing to set up).**
+SaaS on AWS. Read replica in a second physical location with automatic
+failover. Daily backups to Amazon S3 with a 30-day change log: restore to any
+point in time within 30 days. DR plan reviewed yearly by the Infrastructure
+Team, selected parts tested at least yearly. A Storyblok application outage
+does not affect content already statically deployed. AES-256 at rest, TLS 1.3
+in transit. ISO 27001, TISAX, SOC 2 Type 2; GDPR compliant, self-certified
+under the EU-U.S. Data Privacy Framework. 99.9% uptime SLA on Premium.
+⚠️ The 30-day point-in-time figure here differs from the "14-day transaction
+log" line above. The operator's version is the one to use; keep the 14-day
+nuance out of customer answers unless asked about log granularity.
+
+**2. Backups to the customer's own AWS S3 bucket (S3 Backups app, included in
+Premium).** Weekly on Premium, plus "Backup Now" on demand.
+- Contains: stories, scheduled content, releases, translated stories and
+  slugs, components and component groups, asset folders and asset
+  references, roles, collaborators, workflows and workflow stages,
+  datasources, tasks.
+- Does not contain: story versions, presets, space settings, the asset files
+  themselves (references only).
+- Restore (Backup & Restore settings): specific entries, into a new space, or
+  overwrite the existing space.
+- Retention: the customer's bucket, the customer's rules.
+
+**3. Version history (Premium).** Every save and every workflow stage change
+creates a version. Compare, visual preview of a past version, restore any
+earlier version. Versions and activity log kept 180 days on Premium.
+
+**4. Extra protection the customer adds (for more than weekly, or for what S3
+backups leave out).** Storyblok CLI: components, stories and folders,
+datasources, roles, languages, presets. Management API: story versions and
+space settings. Assets Backup Script (Storyblok, on GitHub): the asset files
+themselves. Run on their own schedule, e.g. from CI. Together with the JSON
+exports and S3 backups this also gives portability (serve from own
+infrastructure, or import elsewhere).
+
+**5. Managed Backup Service (paid add-on on Premium).** Storyblok runs it;
+weekly, 180-day retention.
+
+**Asset binaries are the gap to name first.** Layer 2 stores only references;
+binaries are covered by layer 4 (Assets Backup Script / `storyblok assets
+pull`). Whether layer 1's platform backups also cover the asset store, and
+with what retention, is not stated in the operator's text: need validation
+before answering it.
+
+References: https://www.storyblok.com/trust-center ·
+https://www.storyblok.com/trust-center/contingency ·
+https://www.storyblok.com/docs/concepts/backups ·
+https://www.storyblok.com/docs/apps/s3-backups ·
+https://www.storyblok.com/docs/manuals/history ·
+https://www.storyblok.com/pricing
