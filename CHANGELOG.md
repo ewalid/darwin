@@ -6,6 +6,8 @@ Session-level narrative detail lives in `memory.md` (local-only, git-ignored);
 this file is the short, skimmable, **name-free** "what changed and when" record
 that is safe to share with colleagues. Update it alongside any `improve:` commit.
 
+- 2026-12-06 — custom-storyblok-demo build for a French software-publisher demo: schema as code, two-brand theme, Strata search/assistant/hub routes, market-filtered governed content loaded by an idempotent script (local-only account repo).
+- 2026-12-04 — process-customer run on a French software-publisher account ahead of a scenario demo: local brief written, new Notion Accounts row created (demo stage, high priority, MEDDPICC pain + decision criteria).
 - 2026-12-04 — rfp-library: platform-level asset backup answered (real-time asset store replication, unlimited S3 retention, in-region), plus in-place asset replacement has no file history.
 - 2026-12-04 — rfp-library: operator-supplied five-layer backup & recovery answer added to `security-compliance.md`; `exit-portability.md` corrected (S3 Backups include collaborators; weekly on Premium, not daily).
 - 2026-12-02 — improve: custom-storyblok-demo: for a dynamic `:is` link, import `NuxtLink` from `#components`; `resolveComponent('NuxtLink')` returned a string in a deployed build and rendered dead `<nuxtlink>` tags. Close-out DOM check added.
