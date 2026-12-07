@@ -747,6 +747,20 @@ them without being asked and say in the plan that they are applied.
   language prefix; brand/folder roots derived from `full_slug` must strip it.
 
 **Design and content**
+- **Content tree: everything a brand owns lives under its brand folder.**
+  Shared proofs and FAQs, internal/hub content, campaign briefs and demo tools
+  are subfolders of the brand (`<brand>/partage`, `<brand>/interne`, …), not
+  root siblings sorted by usage. The root holds brands only (plus the parked
+  starter). Code that guards internal or tool content checks a
+  **brand-relative** path (strip language and brand prefix, then test
+  `interne/`), so the folders can move without reopening a leak; keep public
+  URLs brand-relative so a move does not change them. The **asset library gets
+  the same shape at build time** (brand → Produits / Preuves / Site et marque;
+  one folder per other brand), never a flat list: a flat library undercuts any
+  "DAM / owner per visual" beat. (2026-12-07: a two-brand demo put Cegid
+  content in four root folders "by usage" and left 20 assets unsorted; the
+  operator saw it two days before the demo, and the move meant re-checking
+  routing, guards, flows and search.)
 - Pull the real brand tokens (colours, fonts, SVG logo) from the prospect's
   live site before designing. Then show 3–4 visual directions as a quick
   inline mockup and let the operator pick or write their own — design
