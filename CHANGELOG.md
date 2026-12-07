@@ -6,6 +6,7 @@ Session-level narrative detail lives in `memory.md` (local-only, git-ignored);
 this file is the short, skimmable, **name-free** "what changed and when" record
 that is safe to share with colleagues. Update it alongside any `improve:` commit.
 
+- 2026-12-07 — Custom demo: Storyblok approval workflow (4 stages, approver-only final stage), two roles and a launch release; three Flowmotion flows (publish → campaign brief, proof withdrawal → briefs paused with in-editor comments, document upload form → knowledge draft), each tested live (local-only account repo).
 - 2026-12-07 — custom-storyblok-demo: governance/status fields default to the unapproved value and only the approved value renders; every section sets a readable block-list preview.
 - 2026-12-07 — Editor-experience audit of a custom demo's 31 blocks, all 12 findings fixed: governed proofs default to "to review" and only approved ones render, section previews, help text on every option, internal content guarded on public pages (local-only account repo).
 - 2026-12-06 — custom-storyblok-demo build for a French software-publisher demo: schema as code, two-brand theme, Strata search/assistant/hub routes, market-filtered governed content loaded by an idempotent script (local-only account repo).
