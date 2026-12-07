@@ -6,6 +6,7 @@ Session-level narrative detail lives in `memory.md` (local-only, git-ignored);
 this file is the short, skimmable, **name-free** "what changed and when" record
 that is safe to share with colleagues. Update it alongside any `improve:` commit.
 
+- 2026-12-07 — Editor-experience audit of a custom demo's 31 blocks, all 12 findings fixed: governed proofs default to "to review" and only approved ones render, section previews, help text on every option, internal content guarded on public pages (local-only account repo).
 - 2026-12-06 — custom-storyblok-demo build for a French software-publisher demo: schema as code, two-brand theme, Strata search/assistant/hub routes, market-filtered governed content loaded by an idempotent script (local-only account repo).
 - 2026-12-04 — process-customer run on a French software-publisher account ahead of a scenario demo: local brief written, new Notion Accounts row created (demo stage, high priority, MEDDPICC pain + decision criteria).
 - 2026-12-04 — rfp-library: platform-level asset backup answered (real-time asset store replication, unlimited S3 retention, in-region), plus in-place asset replacement has no file history.
