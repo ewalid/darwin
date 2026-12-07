@@ -649,6 +649,22 @@ them without being asked and say in the plan that they are applied.
   with "e.g. roller" in the help text is a defect (operator, 2026-10-29: "no
   one is going to know values by heart"). Free text is only for real content
   (copy, discount codes the marketer invents).
+- **Governance fields default to the unapproved state, and the renderer
+  hides anything not explicitly approved.** A status/approval field
+  (validated, approved, live, ready) starts on its "to review" or "draft"
+  value, never on the approved one. The site, search and any assistant show
+  or cite an item only when the field holds the approved value (empty may be
+  treated as approved, for legacy content only); every other value is hidden,
+  not just an explicit "withdrawn". Seed scripts set the approved value
+  explicitly on content that should show. (2026-12-07: a governed-proof demo
+  defaulted status to "validated" and still rendered "to review", so a proof
+  created live during the "validate" beat was approved before anyone
+  reviewed it. Found by an editor-side audit, not by any page check.)
+- **Every section shows something readable in the editor's block list.** Set
+  `preview_field` to the block's title (or a `preview_tmpl` when it has no
+  text field, e.g. a block that only references a story); otherwise
+  Storyblok shows the first field, which is often a layout value ("cards")
+  or a raw story UUID.
 - **`conditional_settings` on a boolean did not work** (2026-10-29: a
   `not_equals true` rule left the dependent field visible). Drive
   conditionals from an `option` field, or show the field with help text
