@@ -6,6 +6,7 @@ Session-level narrative detail lives in `memory.md` (local-only, git-ignored);
 this file is the short, skimmable, **name-free** "what changed and when" record
 that is safe to share with colleagues. Update it alongside any `improve:` commit.
 
+- 2026-12-07 — custom-storyblok-demo: new section for governed-knowledge demos with Strata (facts, content model, one-guard architecture, five routes, Flowmotion set incl. AI page generator, gotchas, demo beats); reference repo logged in the local reuse registry.
 - 2026-12-07 — custom-storyblok-demo: a brand's shared, internal, campaign and tool content lives under its brand folder (brand-relative guards, unchanged public URLs), and the asset library gets folders at build time. Applied to a custom demo the same day (local-only account repo).
 - 2026-12-07 — Custom demo: AI page generator in Flowmotion (Figma frame / image / brief → Claude orchestrator, writer and compliance agents → draft page), with a live Figma frame dropdown and a compliance check that drops every claim without a validated source; tested live (local-only account repo).
 - 2026-12-07 — Custom demo: Storyblok approval workflow (4 stages, approver-only final stage), two roles and a launch release; three Flowmotion flows (publish → campaign brief, proof withdrawal → briefs paused with in-editor comments, document upload form → knowledge draft), each tested live (local-only account repo).
