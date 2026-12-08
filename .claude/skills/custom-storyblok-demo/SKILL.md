@@ -821,6 +821,42 @@ them without being asked and say in the plan that they are applied.
   progress, patch only the target block inside that draft, save without
   publishing, and say so — never overwrite or publish their draft.
 
+**Fake experiment on the homepage (every custom demo, only once the home is final)**
+Part of the standard build, not an optional extra, and listed in the kickoff
+plan as the last build step (operator rule, 2026-12-08). Built and proven on
+four demos (Oct–Dec 2026); the scripts are in those demos' `demo-build/`
+folders (paths in the local reuse registry).
+- **Wait for a final homepage.** Storyblok creates each variant as a COPY of
+  the home story when the variant is added, and later edits to the home do not
+  reach the copies. Start only when the home has passed the resemblance and
+  responsive gates and the operator has stopped changing it; if the home
+  changes afterwards, re-create the variants, do not patch them by hand.
+- **Make it about the prospect.** One hypothesis tied to something they said
+  in discovery (a launch message, a segment, a section order), named in their
+  language. 2 arms (A/B), or up to 4 when the story is personalisation by
+  segment (control + one arm per audience). Each variant changes one visible
+  thing (the hero copy, or the order of two sections) with existing blocks and
+  the prospect's public content only.
+- **Create it through the Management API** (MCP-gaps row "Experiments"):
+  an idempotent `demo-build/NN_home_experiment.py` with `setup` (experiment +
+  arms + variant stories), `variants` (edit the copies; the MCP is fine for
+  this part) and `launch` (start it, then push results). Traffic split even.
+- **Fake results, clearly fake.** Push 14–17 panels (max 20) through
+  `POST /experiments/:id/results` (bar, line and text only); see
+  `storyblok-content` for the panel mix. `started_at` is set by the server and
+  cannot be backdated, so the fake period (e.g. "21 jours, du … au …", ending
+  the day before the demo) is written inside the text panels, and the first
+  and last panels say SAMPLE DATA in the prospect's language. Numbers are
+  internally consistent (visitors × rate = conversions, arms with plausible
+  gaps), and no winner is ever selected.
+- **Serving variants on the site is a separate decision.** Default: the
+  variants show through the editor's variant switcher and the Results tab
+  only, with no frontend code. Ask the operator before wiring the frontend to
+  serve arms (a segment parameter or cookie).
+- **Verify in the Visual Editor:** the experiment shows as running, each
+  variant renders in the switcher, and the Results tab shows every panel.
+  A 200 from the results POST is not the check (guardrail 12).
+
 **Close-out**
 - **Hand-over block (always in the final message):** live URLs; "In the
   Visual Editor, the location dropdown must show 'Vercel' (pick it and
