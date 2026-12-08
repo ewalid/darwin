@@ -194,7 +194,7 @@ hero rebuilt instead of reused. Do these up front:
    - Navigate with a cache-buster (`?v=n`) after each deploy. A stale bundle
      looks exactly like a failed fix.
    - Run the URL matrix for routing, including the editor's translation path
-     `<lang>/<full_slug>`.
+     `<lang>/<full_slug>` (the language gate under Close-out, scripted).
    - Run the block × theme contrast matrix and a 375px width check.
    - **Layout modifier classes use `block--layout` (double dash), never
      `block-layout`.** A single-dash modifier can equal an inner element's
@@ -743,7 +743,9 @@ them without being asked and say in the plan that they are applied.
   and strip the `de/` that Storyblok already adds to resolved links, or nav
   links come out as `/de/de/fr` (2026-10-06).
 - Field-level translation needs `use_translated_stories` **off** (on: both
-  `?language=` and `<lang>/<slug>` 404). Internal links must carry the
+  `?language=` and `<lang>/<slug>` 404). Not universal: on 2026-12-08 a space
+  with it ON served `?language=` on folder stories with 200. Test the CDN
+  call with the preview token instead of assuming either way. Internal links must carry the
   language prefix; brand/folder roots derived from `full_slug` must strip it.
 
 **Design and content**
@@ -817,6 +819,21 @@ them without being asked and say in the plan that they are applied.
   Re-run it after every content write, not once at the end: it is what
   catches a block placed in a locked template's list that the template's
   own whitelist forbids (renders fine, cannot be added in the editor).
+- **Language gate (blocking, scripted, re-run whenever the locale model or
+  the space languages change).** Read `language_codes` from `cdn/spaces/me`.
+  If it is non-empty, every market folder × every language must answer 200 on
+  the editor's own preview path, with the H1 present:
+  ```
+  for f in <market folders>; do for l in <language_codes>; do
+    curl -s -o /dev/null -w "%{http_code} /$l/$f/<page>\n" \
+      "$SITE/$l/$f/<page>?_storyblok=1&_storyblok_lang=$l"; done; done
+  ```
+  Prose was not enough: the "router for both axes" rule and the matching
+  gotcha below were in this skill since 2026-10-06, and a later build still
+  shipped a folder-only router after Dimensions was chosen mid-build. The
+  editor's language switch 404'd on every page, live in front of the prospect
+  (2026-12-03, reported 2026-12-08). The router that passes this gate is in the
+  reuse registry (locale router).
 - Run the URL matrix with **one page of every content type**, articles
   included, after the content exists. Page-level code that walks
   `story.content` must check `Array.isArray`: the same field name is a
