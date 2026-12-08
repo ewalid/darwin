@@ -195,7 +195,7 @@ hero rebuilt instead of reused. Do these up front:
      looks exactly like a failed fix.
    - Run the URL matrix for routing, including the editor's translation path
      `<lang>/<full_slug>` (the language gate under Close-out, scripted).
-   - Run the block × theme contrast matrix and a 375px width check.
+   - Run the block × theme contrast matrix and the responsive gate (Close-out).
    - **Layout modifier classes use `block--layout` (double dash), never
      `block-layout`.** A single-dash modifier can equal an inner element's
      class (layout `text` → `ex-hero-text`, which was also the hero's text
@@ -685,6 +685,33 @@ them without being asked and say in the plan that they are applied.
   it "Modèle <brand>" or after its variant ("Accueil : tuiles produits").
   Check with the MCP that every component's `preset_id` is null, starter
   blocks included.
+- **Every block is designed mobile-first, not squeezed after.** A block is
+  not done until it looks intentional at 375, 768 and 1024, not merely
+  "doesn't overflow". Write its phone rules in the same commit as the block,
+  using brand tokens (`min(var(--radius-card), 28px)`, never a hard radius
+  that overrides the second brand's look). Defaults that held up:
+  - **Header:** any nav hidden below a breakpoint gets a burger at that same
+    breakpoint (a `<details>` panel needs no JS). Hiding the nav with nothing
+    in its place is a defect.
+  - **Columns:** grids drop to 2 then 1; split/hero panels stack with
+    padding ~28/20 and radius ≤ 24; stat rows become value + label rows
+    (values on one line), not a tall single column of giant numbers.
+  - **Scrollers:** card carousels and chip/tab rows scroll sideways with
+    `scroll-padding-inline` equal to the gutter, so the first card sits on
+    the page margin; chip rows never stack into a tall list.
+  - **Overlays:** an assistant or modal is a full-screen sheet below 640
+    (`100dvh`, safe-area padding, 16px inputs so iOS does not zoom).
+  - **Fixed elements:** a sticky bar and a floating launcher must not
+    overlap at ANY width; measure their rects at 375, 768, 1024, 1280.
+  - **Footer and chrome:** footer logo above columns, columns 2-up; the
+    space reserved for a sticky bar goes on the footer's own background,
+    never as white page padding below it.
+  - **Type:** `text-wrap: balance` on titles (no lone "?" on its own line
+    in French), headline sizes via `clamp()`, body ≥ 15px.
+  - **One class name per shared wrapper.** When porting a component from
+    another demo, grep that the class it renders is the class the CSS
+    targets: a ported wrapper rendering `<old-prefix>-rich` against `.<new-prefix>-rich` styles silently
+    dropped paragraph and list spacing on every page (2026-12-08).
 - **Theme tokens are colour roles, not fixed colours.** Before calling a
   themed library done, render every block × every theme on a throwaway draft
   page and measure text contrast against its real background (AA: 4.5, or
@@ -805,6 +832,20 @@ them without being asked and say in the plan that they are applied.
   build anything compares each page type (home, detail, editorial) to the
   live site at 1440 and 375 and scores it; fix its high/medium items in one batch and re-measure. On the
   2026-10-23 build it caught the mobile and header gaps (6/10 → fixed).
+- **Responsive gate (blocking, every build and every new block).** On the
+  deployed site, in a viewport that really emulates the width (browser pane
+  `resize_window` preset mobile/tablet, or same-origin iframes at fixed
+  widths; a hidden pane reports `innerWidth: 0`, guardrail 12): every page
+  type, the component library page, and every overlay opened (menu,
+  assistant), at 375, 768 and 1024. Pass = `scrollWidth` equals the width,
+  nav reachable, no fixed elements overlapping, and a scrolled screenshot
+  per page that a reviewer would call designed, not just "fits". Fix in one
+  batch, redeploy, re-check. (2026-12-08: a two-brand demo passed every
+  functional check and still had no mobile menu, an assistant boxed in a
+  glass frame on phones, a sticky bar under the chat button at tablet width
+  and broken rich-text spacing; the operator asked the day before the demo.
+  A "375px width check" line had been in this skill since October: a check
+  that only looks for overflow is not this gate.)
 - **Component library page** per site (and one in the group/master folder):
   every block with its main variants under numbered dividers, `noindex`. The
   operator uses it to see the whole kit quickly; build it once, duplicate it

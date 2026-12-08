@@ -190,6 +190,11 @@ Standing facts (docs, not guesses):
    field shows its value, that the block can be added from the picker,
    and that the story saves. See "Schema semantics that break the
    editor, not the page" below for what to look for.
+   Also open each page you built or restructured at 375 and 768 on the
+   live site (scrolled screenshots, plus `scrollWidth` = width): content
+   that only reads well on desktop is not done. If the starter's blocks
+   cannot render it well on a phone, that is frontend work
+   (`custom-storyblok-demo`), not a content workaround.
 8. **Announce** what was written, in chat — never silent.
 
 ## Schema semantics that break the editor, not the page
