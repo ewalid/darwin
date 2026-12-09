@@ -130,3 +130,15 @@ proactively.
 Template structure confirmed against 5 real decks, 2026-07-15. Tone/
 FR-EN rules still need the operator's real-world validation on an actual FR
 deck (the first FR account is the test case).
+
+## Documents for colleagues to review (2026-12-09)
+The operator rejected a team plan as "too long and not human readable":
+section references in every line, long tables, an audit trail of changes.
+For anything a colleague reads (plans, briefs, review docs):
+- One page if possible. Short headings, short sentences, plain words.
+- Say what we'll do and who does it. Leave out source citations, row
+  numbers and change logs; keep those in the local account notes and
+  cite them only if someone asks.
+- Tables only for a run of show or a schedule. Everything else is
+  short paragraphs or bullets.
+- Read it back once as the colleague would before sharing it.
