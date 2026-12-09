@@ -236,6 +236,15 @@ skill-by-skill.)
     in five separate components across two days; the root fix was three
     lines in the layout.)
 
+16. **Reviewing claims: check the source first, and hold our own draft to
+    the same bar.** Before flagging someone else's claim as unsupported,
+    search the submitted/validated documents for it; and when comparing a
+    colleague's draft with mine, re-check every factual statement in mine
+    against the same sources in the same pass, including claims about the
+    prospect's own situation. (2026-12-09: flagged a colleague's
+    localisation claim that the submitted grid actually stated, while my
+    own run-of-show asserted two unevidenced things about the prospect.)
+
 ## Priority logic (for briefings and triage)
 
 1. A demo today — always first.
