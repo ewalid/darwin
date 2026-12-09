@@ -214,6 +214,15 @@ this — that's a real threshold, not a permanent ruling.
    product landing page and current plan inclusion before hedging — one
    answer was written as "new, don't over-claim" when the feature was
    already GA and included on two plan tiers.
+   **Second occurrence (2026-12-09), root fix:** a later RFP grid again
+   called the A/B feature "Labs beta" because a docs page still carried a
+   Labs label, even though the library entry already said GA. Rules now:
+   (a) before writing or changing any maturity/status wording, read the
+   library entry for that feature first; a `validated` library status
+   outranks a docs-page label; (b) the operator confirms "Labs" features
+   are released, real features, not beta, so "Labs" never becomes "beta"
+   in an answer; (c) if the docs and the library disagree, ask the
+   operator instead of hedging down.
 5b. **Never infer a negative from silence.** If the public sources don't
    mention something about our own company, that is *not* evidence we lack
    it — compliance reports, certification progress, internal roadmap status

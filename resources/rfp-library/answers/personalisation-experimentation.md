@@ -17,6 +17,11 @@ submission it was GA with a dedicated LP. Lesson: a changelog/Labs entry is
 a *point-in-time* signal — check for a product landing page and current
 plan-inclusion before downgrading a feature's maturity in an answer.
 
+**2026-12-09 (operator):** Experiments is a released feature, not beta.
+"Labs" features are real, released features. A later submission still
+called it "Labs beta" off a docs label — do not repeat; say "included on
+Premium/Elite".
+
 ## Audience targeting / personalisation — the honest split
 There is **no native audience-segmentation engine**. Audience targeting is
 delivered by integrating a specialised tool (VWO, Optimizely; also Segment,
