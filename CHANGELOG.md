@@ -6,6 +6,7 @@ Session-level narrative detail lives in `memory.md` (local-only, git-ignored);
 this file is the short, skimmable, **name-free** "what changed and when" record
 that is safe to share with colleagues. Update it alongside any `improve:` commit.
 
+- 2026-12-09 — custom-storyblok-demo: before switching stories to a new code-defined content type or pushing a code schema, diff the live schema for fields/tabs the operator added in the UI (app field plugins) and carry them into the code schema first.
 - 2026-12-09 — style-guide: documents for colleagues are one page, plain language, no inline citations, row numbers or change logs (those stay in local notes).
 - 2026-12-09 — rfp-answer: second occurrence of hedging a released feature down to "beta" off a docs Labs label. Root fix: read the library entry before any maturity wording, validated library status outranks a docs label, "Labs" is never written as "beta", ask the operator when sources disagree. Library entry annotated.
 - 2026-12-09 — CLAUDE.md guardrail 16: before flagging a claim as unsupported, check the submitted/validated documents; when comparing a colleague's draft with ours, re-check our own factual statements (including claims about the prospect) against the same sources in the same pass.

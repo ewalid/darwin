@@ -210,6 +210,17 @@ hero rebuilt instead of reused. Do these up front:
      having pushed nothing while printing a normal-looking summary. Follow
      every scripted push with a `--dry-run` and check nothing is left to
      update.
+   - **Carry the operator's UI fields over before a type switch or a code
+     push.** The operator adds things in the Block library during a build
+     (app field plugins such as AI SEO or Analytics tabs, an extra field).
+     Before moving stories to a new code-defined content type, or pushing a
+     schema that replaces a type, read the live schema of every type in play
+     (`getComponent`) and diff it against the repo. Anything the repo doesn't
+     have goes into the code schema first (custom fields: `type: 'custom'`,
+     `field_type`), with a comment saying the operator added it. Then check
+     it in the editor. (2026-12-09: the operator's AI SEO and Analytics tabs
+     lived on the starter page type; the demo pages moved to a new page type
+     without them, and the operator asked why they had been erased.)
    - Re-read the space settings at the end.
    - Run `vercel deploy` with a 5-minute timeout or in the background (the
      2-minute default cuts it off).
