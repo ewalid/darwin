@@ -221,6 +221,22 @@ hero rebuilt instead of reused. Do these up front:
      it in the editor. (2026-12-09: the operator's AI SEO and Analytics tabs
      lived on the starter page type; the demo pages moved to a new page type
      without them, and the operator asked why they had been erased.)
+     **Make the push refuse, don't rely on remembering (second occurrence,
+     2026-12-10).** A code push replaces each component's whole field list, so
+     every field, tab or rich-text toolbar the operator added in the UI since
+     the last push disappears on the next one. The manual diff above was
+     skipped once and the operator had to say "stop removing my AI SEO and my
+     Analytics tab". So the repo's `schema:push` script runs a guard first:
+     read the remote components, compare each against the `after` schema of
+     the last changeset in `.storyblok/schema/changesets/` (ignore `id`, `pos`
+     and `component_group_whitelist`), and exit non-zero naming every field
+     added, removed or changed in the UI, with an explicit override env var.
+     Wire it in at standup (`"schema:push": "node scripts/schema-guard.mjs &&
+     storyblok schema push …"`). App field plugins carried into code
+     (`type: 'custom'`, `field_type`) must also be registered with
+     `defineFieldPlugin` in `defineSchema({ fieldPlugins })`, or validation
+     fails with `unresolved_field_plugin`. Keep the UI-generated keys (e.g.
+     `tab-<uuid>`) so the push updates them in place.
    - Re-read the space settings at the end.
    - Run `vercel deploy` with a 5-minute timeout or in the background (the
      2-minute default cuts it off).

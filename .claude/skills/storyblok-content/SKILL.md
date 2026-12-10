@@ -259,6 +259,14 @@ fails at exactly the moment someone tries.
   Without them the editor offers no focal-point picker and there are no
   source dimensions to compute a crop from, so the feature looks
   unimplemented. A bare URL written by a script is not a library asset.
+  **Alt text and title go inside `meta_data`.** `PUT /assets/{id}` with
+  top-level `alt`/`title` is accepted but often not stored; send
+  `{"asset": {"meta_data": {"alt", "title", "source", "copyright"}}}` and read
+  it back. **Pick the file name before uploading:** the name can't be changed
+  afterwards and asset deletes may be blocked for Darwin, so a source that
+  reuses generic names (`cover.webp`, `blog-header.webp`) gets renamed after
+  its page first, or the library fills with identical-looking files
+  (2026-12-10).
 - **Transparent character assets need edge QA on the real target
   background before upload.** A PNG can report a valid alpha channel while
   still containing opaque generated checkerboard fragments or a white matte
