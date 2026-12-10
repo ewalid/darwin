@@ -6,6 +6,7 @@ Session-level narrative detail lives in `memory.md` (local-only, git-ignored);
 this file is the short, skimmable, **name-free** "what changed and when" record
 that is safe to share with colleagues. Update it alongside any `improve:` commit.
 
+- 2026-12-10 — custom-storyblok-demo: preset picker pictures are full-resolution element screenshots (items shot on their own) in a Preset previews asset folder, never page crops or a parent section's picture.
 - 2026-12-10 — custom-storyblok-demo: second occurrence of a code schema push wiping fields the operator added in the UI. Root fix: `schema:push` runs a guard that compares remote components with the last pushed changeset and refuses on any UI edit; app field plugins carried into code are registered with `defineFieldPlugin`. storyblok-content: asset alt/title are written inside `meta_data`; choose file names before upload.
 - 2026-12-09 — custom-storyblok-demo: before switching stories to a new code-defined content type or pushing a code schema, diff the live schema for fields/tabs the operator added in the UI (app field plugins) and carry them into the code schema first.
 - 2026-12-09 — style-guide: documents for colleagues are one page, plain language, no inline citations, row numbers or change logs (those stay in local notes).
