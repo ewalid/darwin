@@ -656,6 +656,18 @@ them without being asked and say in the plan that they are applied.
   grid AND in a home collection) must honour their fields in **every** host —
   a tile's Position/Width worked in one grid and was silently ignored in the
   other until the operator hit it in the editor.
+- **The focal point must steer every crop, including the browser's.** The
+  image service only uses `focal()` when it crops (a height in `/m/WxH`).
+  Full-bleed pictures (hero backgrounds, banners) are cropped by CSS
+  `object-fit: cover`, which ignores the focal point unless the component
+  also sets `object-position` from the asset's `focus` (centre of the box as a
+  percentage of the original size). The original size comes from the
+  `/WxH/` in the asset URL. A script upload that sends an empty `size` gets
+  no `/WxH/`, and replacing the file later keeps the URL, so send the real
+  size at upload and fall back to reading it from the file's header bytes.
+  Demo it on a full-bleed banner with a portrait photo that has two
+  subjects. (2026-12-10: the operator asked where to show the focal point,
+  and it had no visible effect anywhere on the site.)
 - **Body copy is rich text.** Descriptions, intros, answers and paragraphs
   use a `richtext` field with a trimmed toolbar (bold, italic, link, lists).
   Titles, labels and one-liners stay `text`. Render through one shared
