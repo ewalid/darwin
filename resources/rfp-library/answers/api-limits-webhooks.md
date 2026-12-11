@@ -87,7 +87,9 @@ consumption — only **publish frequency and editor activity** do. This
 reframes "what happens at our traffic peak" from a scary question into a
 non-issue, and it is worth modelling as a worked calculation (editors ×
 hours/day × working days × saves/hour × calls/save, plus a buffer) rather
-than asserted.
+than asserted. For the team's sizing calculator and what actually counts
+toward the API and traffic quotas (cached vs uncached, assets), see
+`pricing-licensing.md` → "Sizing API requests and traffic".
 
 ## Webhooks — capabilities and the gaps, stated honestly
 This is the area where the validated answer wins points by being blunt.

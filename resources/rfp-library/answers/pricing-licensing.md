@@ -201,6 +201,50 @@ Center China (both), Managed Backup Service (both).
 - Legal entities confirmed: Storyblok GmbH (Linz), Storyblok Solutions GmbH
   (Vienna), Storyblok Inc. (Wilmington, Delaware), Storyblok LTD (London).
 
+## Sizing API requests and traffic — the team method
+When a prospect gives page views (or "Annual API calls: Low/High") and we
+need an allowance, use the **SE team's Usage Calculator** rather than
+inventing a model: Notion page "Usage Calculator" under Solutions
+Engineering, app at `https://storyblok-usage-calc.vercel.app/`. A former SE
+built it, crediting a senior SE colleague's method (2026-04).
+
+Inputs and defaults: monthly unique page views (the only number you really
+need) · images per page (25; eyeball home, an article/product page, a
+landing page) · average image size **as Storyblok serves it** (150 KB) ·
+API calls per render (3) · headroom (50%).
+
+- **SSR (default, worst case):** API requests/month = views × calls per
+  render.
+- **ISR / SSG:** calls happen at build/revalidation, so they scale with
+  unique pages, which the calculator puts at ~5% of views. Switch only when
+  the customer confirms static or ISR rendering.
+- **Traffic/month** = views × images × image size (same in both modes).
+- Both get the headroom added, then × 12 for the annual figure.
+
+Rules of thumb that go with it:
+- Count only what Storyblok serves (content JSON + assets on Storyblok's
+  CDN). Full page weight (JS, CSS, third-party images) overestimated a real
+  sizing by ~2×. If images are bundled into the site at build time, asset
+  traffic is close to zero.
+- Builds and editor previews are not modelled separately. For a static site
+  sanity-check with editors × hours × saves × calls, plus builds × pages.
+- Always sense-check the output with the opportunity's SE before it goes
+  anywhere; it is a conversation starter, not a quote.
+
+**What counts toward billing** (product engineering, 2026-10, internal
+source — not in public docs, so don't quote it in writing to a customer):
+cached Content Delivery API requests count toward **neither** the API
+request count nor traffic; asset delivery counts toward traffic **cached or
+not**; uncached API requests are billed as a flat ~25 KB of traffic each.
+Public docs and the fact sheet still contradict each other on whether
+Management API responses count as traffic. Raised internally 2026-10/11,
+not resolved here, so it needs validation.
+
+**Allowances are annual:** on enterprise contracts 1 TB/month = 12 TB/year
+(same for API requests), usable unevenly across months. Pair this with the
+two-consecutive-months breach fee above. Confirm against the actual order
+form.
+
 ## Procurement vehicle
 Licenses can be procured via **AWS Marketplace** (including Private
 Offers) — see `integrations.md` for the full pitch (PPA/committed-spend
