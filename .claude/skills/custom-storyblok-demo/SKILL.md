@@ -670,6 +670,10 @@ them without being asked and say in the plan that they are applied.
   and it had no visible effect anywhere on the site.)
 - **Body copy is rich text.** Descriptions, intros, answers and paragraphs
   use a `richtext` field with a trimmed toolbar (bold, italic, link, lists).
+  The `toolbar` list only applies with `customize_toolbar: true` on the same
+  field; without it the editor shows every button. Set it in the schema
+  writer itself, for every richtext field that has a toolbar (2026-12-14: a
+  whole retail library shipped full toolbars, seen only in the editor).
   Titles, labels and one-liners stay `text`. Render through one shared
   wrapper that also accepts a legacy plain string, and migrate existing
   content in place rather than re-seeding it (operator preference, 2026-10-06).
