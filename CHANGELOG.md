@@ -6,6 +6,7 @@ Session-level narrative detail lives in `memory.md` (local-only, git-ignored);
 this file is the short, skimmable, **name-free** "what changed and when" record
 that is safe to share with colleagues. Update it alongside any `improve:` commit.
 
+- 2026-12-15 — custom-storyblok-demo: Writing Room body via HTML paste and comments need a real mouse selection; preset shots keep the sticky header relative, not static (hover panels were painted under the hero).
 - 2026-12-15 — custom-storyblok-demo: merchandising grid (pins, in-grid tiles) is standard for commerce prospects; presets + own pictures for every created block incl. page blocks and site-config items, with a close-out check; fake Ideation Room doc is a standard step next to the experiment.
 - 2026-12-14 — custom-storyblok-demo: trimmed rich-text toolbars need `customize_toolbar: true` or Storyblok ignores them; set it in the schema writer.
 - 2026-12-11 — rfp-library pricing-licensing: added the SE team's usage-sizing method (Usage Calculator: views × images × size, SSR vs ISR/SSG, 50% headroom, × 12) and what counts toward billing (cached CDA not counted, assets counted cached or not, annual pooling). api-limits-webhooks points to it.

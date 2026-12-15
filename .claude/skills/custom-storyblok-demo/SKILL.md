@@ -637,7 +637,7 @@ them without being asked and say in the plan that they are applied.
     (verified in the editor, 2026-10-24).
     **The picture is an element screenshot, not a page crop:** the block's
     own element at 1280 wide, device scale 1, PNG, capped around 1100 px
-    tall, editor badges hidden and marquees paused. Each item preset (card,
+    tall, editor badges hidden and marquees paused. Keep a sticky header `position: relative` with a z-index for the shots, never `static`: static drops it under the hero, so hover panels (mega menu items) get painted behind it. Each item preset (card,
     quote, FAQ item, button) gets a shot of that item alone, found inside
     its parent example. Never reuse the parent section's picture. Upload the
     pictures into their own "Preset previews" asset folder, not the root.
@@ -941,6 +941,11 @@ room doc?"; built on several earlier demos, never written down as standard).
   related story with `story_ids` (a private idea cannot show linked
   stories). Write the body in the Writing Room itself (the API body does not
   show there, see `storyblok-content`), then reload to confirm it persisted.
+  Typing markdown there does not convert (`##` and `-` stay literal); a
+  `ClipboardEvent('paste')` carrying `text/html` on the body's ProseMirror
+  element gives real headings and lists in one go. Inline comments need a
+  real mouse selection (double-click a word, shift-click the end) with the
+  Comments panel already open; a scripted selection shows no bubble.
 
 **Close-out**
 - **Hand-over block (always in the final message):** live URLs; "In the
