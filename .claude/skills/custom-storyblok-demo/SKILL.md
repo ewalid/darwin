@@ -992,9 +992,11 @@ types) carries two app tabs, as on the earlier demos (operator rule,
   colleague (exact name and id in local memory), shared per space through
   its `space_ids`. Installing the GA app does NOT make it available: a schema
   write with it returns 422 "field-type plugin(s) are not available in this
-  space". Ask the operator at kickoff to add the space to that plugin, or
-  for an explicit OK to append the space id yourself; it is someone else's
-  plugin, used by ~70 spaces, so never edit it unasked.
+  space". Only the plugin's owner can share it: the operator's token gets
+  404 on `PUT /field_types/<id>` (tried with the operator's OK, 2026-12-15).
+  So at kickoff, ask the operator to request it from the owner (name in local
+  memory), giving the space id; it arrives later, and re-running the tabs
+  script adds the Analytics tab then.
 - **Schema:** `aiseo` (`type: custom`, `field_type: sb-ai-seo`) +
   `tab-aiseo`, `analytics` + `tab-analytics`, the same keys on every demo.
   Write them from one idempotent script that adds only these keys, and make
