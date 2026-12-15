@@ -1183,6 +1183,28 @@ kit"): copy its lib, routes, content script and flow exports, strip the brand.
   LLM call, so it costs nothing to rehearse).
 - The `ANTHROPIC_API_KEY` is the operator's, added to Vercel by them; keep
   test calls few.
+- **Every Strata lab result has a "How this request works" panel** (default,
+  collapsed `<details>` under each column header), for the developer half of
+  the room: the exact request URL(s) with the token shown as `YOUR_TOKEN`
+  ("N requests, sent in parallel" when one call per content type), a
+  Param / Value / What it does table, and "After the response" bullets
+  (hits returned, dedup/grouping, score cut-offs, how a hit maps to what is
+  rendered, why keyword search returned nothing). The API route builds this
+  `explain` object next to the real params it sends, so the panel can never
+  drift from the call. Check the page source for `token=` other than
+  `YOUR_TOKEN`. (2026-12-15: a retail Strata lab shipped without it and the
+  operator asked for it, pointing at an earlier lab that had it.)
+
+**Strata for commerce (search, suggested products, shop this page)**
+- Strata indexes stories only, so a catalogue held in JSON or a commerce
+  platform gets one published story per product (title, brand, type,
+  colour, description, catalogue ID) in its own locked folder; hits map back
+  to the product card through the ID. Reindex after creating them.
+- Search page wired to the header search box; "You might also like" on the
+  PDP with q = the product's name + type + description (exclude itself);
+  "shop this page" with q = a page's titles and copy.
+- Pick example searches from what the catalogue actually stocks; a mostly
+  T-shirt catalogue makes "warm coat" return tracksuits.
 
 **Gotchas that cost time on the first build**
 - A story fetched with `language=es` comes back as `es/<path>`: judge
