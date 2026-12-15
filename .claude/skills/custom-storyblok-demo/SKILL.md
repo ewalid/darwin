@@ -1104,6 +1104,11 @@ retail demo; the script is in that demo's `demo-build/` (registry).
     curl -s -o /dev/null -w "%{http_code} /$l/$f/<page>\n" \
       "$SITE/$l/$f/<page>?_storyblok=1&_storyblok_lang=$l"; done; done
   ```
+  Run it on the **published** site too (no `_storyblok` params): with
+  `use_translated_stories` on, draft calls in another language answer 200 but
+  published ones 301 to a 404, so the editor looks fine while every
+  translated page on the live site 500s (2026-12-15: the space came back from
+  example mode with it on; found only when a translation station was added).
   Prose was not enough: the "router for both axes" rule and the matching
   gotcha below were in this skill since 2026-10-06, and a later build still
   shipped a folder-only router after Dimensions was chosen mid-build. The
