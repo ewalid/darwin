@@ -167,6 +167,10 @@ create a custom demo… make sure next time it's by default"):
   Preset previews, plus "Unused, safe to delete" for orphans. Nothing at the
   root, nothing loose in a parent folder. Upload scripts take the target
   folder; a re-runnable sort script fixes drift.
+- [ ] **AI SEO and Analytics tabs on every page content type** (the home's
+  type, plus any landing/campaign type): fields `aiseo` (field type
+  `sb-ai-seo`) and `analytics` (the shared mock-analytics field plugin) on
+  their own tabs "AI SEO" and "Analytics". See "App tabs on page types".
 Copy this list into the task plan as build steps and into the run sheet as
 beats. Leaving one out is the operator's call, said in chat, never Darwin's.
 
@@ -975,6 +979,32 @@ room doc?"; built on several earlier demos, never written down as standard).
   real mouse selection (double-click a word, shift-click the end) with the
   Comments panel already open; a scripted selection shows no bubble.
 
+**App tabs on page types: AI SEO and Analytics (every custom demo)**
+Every page content type an editor opens (home's type, landing/campaign
+types) carries two app tabs, as on the earlier demos (operator rule,
+2026-12-15, after a build shipped without them):
+- **Install the apps at kickoff** via `POST /app_provisions {"app_id": …}`
+  (no MCP op): AI SEO (`storyblok-gmbh@ai-seo`, app_id 29540, provides
+  field type `sb-ai-seo`) and Google Analytics - Space
+  (`storyblok-gmbh@mock-ga-space`, app_id 156656370769883). Space AI must be
+  on for AI SEO to generate (Settings → AI).
+- **The Analytics field is a separate shared field plugin** owned by a
+  colleague (exact name and id in local memory), shared per space through
+  its `space_ids`. Installing the GA app does NOT make it available: a schema
+  write with it returns 422 "field-type plugin(s) are not available in this
+  space". Ask the operator at kickoff to add the space to that plugin, or
+  for an explicit OK to append the space id yourself; it is someone else's
+  plugin, used by ~70 spaces, so never edit it unasked.
+- **Schema:** `aiseo` (`type: custom`, `field_type: sb-ai-seo`) +
+  `tab-aiseo`, `analytics` + `tab-analytics`, the same keys on every demo.
+  Write them from one idempotent script that adds only these keys, and make
+  any script that rewrites a page type carry them over (code mode: in the
+  schema files, registered with `defineFieldPlugin`). The script adds the
+  Analytics pair only once the plugin is shared, so re-running it later
+  completes the setup.
+- **Check in the editor:** open the home, the AI SEO tab shows the Google
+  preview and "AI generate SEO"; the Analytics tab renders its panel.
+
 **Guided contribution: template folder (every custom demo)**
 Shows the other half of "marketing autonomy": beside the free page builder,
 a page type whose structure the developer fixes and the editor only fills
@@ -1015,7 +1045,9 @@ retail demo; the script is in that demo's `demo-build/` (registry).
   "Create new → Story" offers only the template and a blank story shows the
   numbered steps (create a throwaway, check, delete it); the asset library
   has no file at the root or loose in a parent folder (script count per
-  folder path) and the tree shows in the Assets page. Anything missing is
+  folder path) and the tree shows in the Assets page; every page content
+  type has the AI SEO and Analytics tabs and both render on the home in the
+  editor. Anything missing is
   built before hand-over, not listed as "not done". (2026-12-15: a commerce
   build reached the demo-script step with no grid, no Ideation Room doc and
   7 blocks without presets; the operator found it by asking.)
