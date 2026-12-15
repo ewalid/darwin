@@ -938,7 +938,11 @@ folders (paths in the local reuse registry).
   language. 2 arms (A/B), or up to 4 when the story is personalisation by
   segment (control + one arm per audience). Each variant changes one visible
   thing (the hero copy, or the order of two sections) with existing blocks and
-  the prospect's public content only.
+  the prospect's public content only. **The change must show on the first
+  screen or one short scroll, and look different, not just move:** swapping
+  two look-alike carousels in the third section was invisible to the
+  operator in the switcher (2026-12-15). Put the changed section right under
+  the hero and give it a distinct title or visual.
 - **Create it through the Management API** (MCP-gaps row "Experiments"):
   an idempotent `demo-build/NN_home_experiment.py` with `setup` (experiment +
   arms + variant stories), `variants` (edit the copies; the MCP is fine for
