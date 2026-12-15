@@ -167,6 +167,11 @@ create a custom demo… make sure next time it's by default"):
   Preset previews, plus "Unused, safe to delete" for orphans. Nothing at the
   root, nothing loose in a parent folder. Upload scripts take the target
   folder; a re-runnable sort script fixes drift.
+- [ ] **A named Layout choice on every section block**, first field of
+  General, 2–3 real variants each (e.g. full width / inside the page width /
+  short strip; rail / grid / featured product; picture beside text),
+  default = the prospect's own look, each one designed at 375–1440. Not just
+  colours: the shape changes. See "Two tiers" (Simple).
 - [ ] **AI SEO and Analytics tabs on every page content type** (the home's
   type, plus any landing/campaign type): fields `aiseo` (field type
   `sb-ai-seo`) and `analytics` (the shared mock-analytics field plugin) on
@@ -654,6 +659,9 @@ them without being asked and say in the plan that they are applied.
   tier "too complex for non-technical people" and asked for something fresh
   and simpler (2026-10-24).
   - **Simple (default):** General with a named **Layout** option first
+    (in every block, never skipped for a resemblance build: a retail build
+    mirrored the prospect's blocks so closely it shipped with no layout
+    choice at all, and the operator asked on demo day, 2026-12-15)
     ("Text with image beside it", not `split`); **Style** = background as a
     colour *role* (cream / sand / purple / orange / navy / image; text colour
     is derived from it, so no colour pickers and nothing unreadable),
@@ -1053,7 +1061,9 @@ retail demo; the script is in that demo's `demo-build/` (registry).
   has no file at the root or loose in a parent folder (script count per
   folder path) and the tree shows in the Assets page; every page content
   type has the AI SEO and Analytics tabs and both render on the home in the
-  editor. Anything missing is
+  editor; every section block has a `layout` option with at least two values,
+  and switching it on a throwaway visibly changes the block's shape on the
+  deployed page. Anything missing is
   built before hand-over, not listed as "not done". (2026-12-15: a commerce
   build reached the demo-script step with no grid, no Ideation Room doc and
   7 blocks without presets; the operator found it by asking.)

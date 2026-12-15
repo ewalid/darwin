@@ -6,6 +6,7 @@ Session-level narrative detail lives in `memory.md` (local-only, git-ignored);
 this file is the short, skimmable, **name-free** "what changed and when" record
 that is safe to share with colleagues. Update it alongside any `improve:` commit.
 
+- 2026-12-15 — custom-storyblok-demo: a named Layout choice on every section block is a default checklist item and a hand-over gate check, including resemblance builds.
 - 2026-12-15 — custom-storyblok-demo: the language gate also tests the published site, which breaks on translated pages while the editor's draft view looks fine.
 - 2026-12-15 — custom-storyblok-demo: the homepage experiment's variant change must be visible on the first screen and look different, not only reorder look-alike sections.
 - 2026-12-15 — custom-storyblok-demo: AI SEO and Analytics tabs on every page content type are a default checklist item and part of the hand-over gate, with the app install calls and the shared analytics plugin's per-space sharing.
