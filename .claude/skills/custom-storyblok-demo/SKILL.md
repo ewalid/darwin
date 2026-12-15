@@ -158,6 +158,15 @@ create a custom demo… make sure next time it's by default"):
 - [ ] **Commerce prospect only: merchandising grid** on the listing (pinned
   products with a badge, in-grid marketing tiles with position, width and
   dates). See "Commerce prospect → the merchandising grid".
+- [ ] **Guided-contribution template folder:** a locked campaign/landing
+  content type, a folder restricted to it, one finished example story from
+  the prospect's real content, numbered empty-state steps in the editor.
+  See "Guided contribution: template folder".
+- [ ] **Asset library sorted into folders from the first upload:**
+  brand → Site and brand / per page or use (Home, Listing…) / Campaigns /
+  Preset previews, plus "Unused, safe to delete" for orphans. Nothing at the
+  root, nothing loose in a parent folder. Upload scripts take the target
+  folder; a re-runnable sort script fixes drift.
 Copy this list into the task plan as build steps and into the run sheet as
 beats. Leaving one out is the operator's call, said in chat, never Darwin's.
 
@@ -170,8 +179,10 @@ beats. Leaving one out is the operator's call, said in chat, never Darwin's.
      day one** (`/de/...` = folder, `/de/fr/...` = translation of an `fr/` page,
      `_storyblok_lang`). It is cheap, and switching later rewrites the tree and
      the router.
-   - **Page types:** which folder gets a locked template, and which pages
-     (home!) stay on the flexible page type. Lock only what was asked for.
+   - **Page types:** the guided-contribution template folder is in every
+     build (default plan above); ask which page type it should be (campaign,
+     landing, store page…) and whether any other folder is locked. Home and
+     the free-layout pages stay on the flexible page type.
    - **Design direction and site chrome:** mirror the prospect's live chrome
      (announcement bar, nav, footer). Add no chrome they don't have (e.g. a
      language switcher) unless asked.
@@ -964,6 +975,34 @@ room doc?"; built on several earlier demos, never written down as standard).
   real mouse selection (double-click a word, shift-click the end) with the
   Comments panel already open; a scripted selection shows no bubble.
 
+**Guided contribution: template folder (every custom demo)**
+Shows the other half of "marketing autonomy": beside the free page builder,
+a page type whose structure the developer fixes and the editor only fills
+in. Operator rule 2026-12-15 ("have a folder with a template page so I can
+show guided contribution with a template"). First built on a menswear
+retail demo; the script is in that demo's `demo-build/` (registry).
+- **Content type, not a block:** `is_root: true`, `is_nestable: false`,
+  fields named "1 · …", "2 · …" in page order. Each slot is a `bloks` field
+  with `restrict_components` + a one-block `component_whitelist` +
+  `maximum`, reusing the demo's own blocks (hero slide, product carousel,
+  banner), so presets still work inside the slots. Copy fields are rich text;
+  an "Offer ends" datetime that flips the page to "This offer has ended";
+  an SEO tab whose title falls back to "<name> | <brand>".
+- **Renderer fixes the order** (the editor cannot reorder or add other
+  blocks). An empty slot shows a numbered dashed placeholder ("Step 2 · Hero
+  slides — add 1 to 3…") in the Visual Editor only, nothing on the live site.
+  No default preset on the content type: a new story starts blank and the
+  steps guide it.
+- **Folder:** `default_root: <type>` and folder `content`
+  `{"content_types": [<type>], "lock_subfolders_content_types": true}` via
+  MAPI. Result in the editor: "Create new → Story" in that folder preselects
+  the template and offers nothing else (checked 2026-12-15).
+- **One finished example** in the folder ("<name> (template example)"),
+  built by copying real blocks from the home/listing with fresh `_uid`s, no
+  invented offer. Do not pre-build the page the live beat creates.
+- **Run sheet beat:** create a new story in the folder live, fill steps 1–5,
+  contrast with the free page builder beat. Reset: delete that story.
+
 **Close-out**
 - **Standard pieces gate (blocking, before the hand-over message).** Check
   each item of the default build plan on the real surface and list the
@@ -972,7 +1011,11 @@ room doc?"; built on several earlier demos, never written down as standard).
   `image`, no picture hash used twice, every `preset_id` null); the
   experiment runs and its Results tab shows the panels; the Ideation Room
   doc shows its body and comments after a reload; for a commerce prospect, a
-  pin and a tile visibly move in the listing preview. Anything missing is
+  pin and a tile visibly move in the listing preview; in the template folder
+  "Create new → Story" offers only the template and a blank story shows the
+  numbered steps (create a throwaway, check, delete it); the asset library
+  has no file at the root or loose in a parent folder (script count per
+  folder path) and the tree shows in the Assets page. Anything missing is
   built before hand-over, not listed as "not done". (2026-12-15: a commerce
   build reached the demo-script step with no grid, no Ideation Room doc and
   7 blocks without presets; the operator found it by asking.)
