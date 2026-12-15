@@ -737,6 +737,14 @@ them without being asked and say in the plan that they are applied.
   it "Modèle <brand>" or after its variant ("Accueil : tuiles produits").
   Check with the MCP that every component's `preset_id` is null, starter
   blocks included.
+  **"Every block" means every block you created, with no exceptions:** page
+  blocks (a text/legal page block) and the site-config items (strip message,
+  menu item, footer column, social link…) included, and each item preset gets
+  its own element shot, never its parent's picture. Close-out check: list the
+  build's components with the MCP and fail on any with no preset, no `image`,
+  or a preset picture whose file is shared with another block (2026-12-15: a
+  retail build left the text page and six site-config items without presets,
+  and the hero slide reused the slider's picture; the operator asked).
 - **Every block is designed mobile-first, not squeezed after.** A block is
   not done until it looks intentional at 375, 768 and 1024, not merely
   "doesn't overflow". Write its phone rules in the same commit as the block,
@@ -852,6 +860,16 @@ them without being asked and say in the plan that they are applied.
   "product box" treatment, or clean imagery, with real editable copy.
 - Commerce listing pages: filters in a sticky left sidebar (collapsible groups,
   counts, active chips, mobile drawer), not a pill bar above the grid.
+- **Commerce prospect → the merchandising grid is standard, not optional.**
+  The listing block must show how easily a marketer manipulates commerce
+  data: pinned (boosted) products picked from the catalogue datasource and
+  shown first with a badge, marketing tiles placed at a grid position with a
+  width (and Planning dates), editor-chosen filters and default sort, on top
+  of a collection. Port it from the reuse registry (#1) instead of
+  rebuilding, and plan a live beat (pin a product, drop a campaign tile into
+  the grid). A listing with facets only is not this. (2026-12-15: a retail
+  build shipped facets + sort only; the operator asked for "the grid like
+  the one for" an earlier toy-retail demo.)
 - No real catalogue → a mock PIM: a JSON file of the prospect's own public
   products + API routes + datasources synced for editor pickers. Verify each
   product fact against its source page (an age range was wrong until checked).
@@ -908,6 +926,21 @@ folders (paths in the local reuse registry).
 - **Verify in the Visual Editor:** the experiment shows as running, each
   variant renders in the switcher, and the Results tab shows every panel.
   A 200 from the results POST is not the check (guardrail 12).
+
+**Fake Ideation Room doc (every custom demo, alongside the experiment)**
+Standard build step, listed in the kickoff plan next to the experiment
+(operator, 2026-12-15: "did you create a fake experiments and a fake ideation
+room doc?"; built on several earlier demos, never written down as standard).
+- One idea in the prospect's language: a campaign or content brief tied to a
+  beat of the demo (the page built live, a seasonal campaign), with goal,
+  audience, key messages, pages/blocks to use, owner and dates, plus 2–3
+  inline comments as a reviewer would leave them. No invented figures:
+  targets are labelled as examples.
+- Create it through the Management API (`POST /ideas`, MCP has no idea ops;
+  status `in_review` works, `in_progress` is rejected), public, linked to the
+  related story with `story_ids` (a private idea cannot show linked
+  stories). Write the body in the Writing Room itself (the API body does not
+  show there, see `storyblok-content`), then reload to confirm it persisted.
 
 **Close-out**
 - **Hand-over block (always in the final message):** live URLs; "In the
