@@ -144,6 +144,23 @@ same places: decisions Darwin made alone that were the operator's, a router
 built for one locale axis, a field contract applied after the fact, and a
 hero rebuilt instead of reused. Do these up front:
 
+**Default build plan, written into the kickoff message every time.** These
+are not options to offer; they are in every plan unless the operator removes
+one (operator rule, 2026-12-15: "this should always be the case when we
+create a custom demo… make sure next time it's by default"):
+- [ ] **Presets for every block created**, each with its own element
+  screenshot as the picker picture (items shot alone, no shared pictures,
+  no `preset_id`). See "Every block ships presets".
+- [ ] **Fake experiment** on the final homepage, results labelled sample
+  data. See "Fake experiment on the homepage".
+- [ ] **Fake Ideation Room doc** for the demo's campaign beat, body typed in
+  the Writing Room, 2–3 inline comments. See "Fake Ideation Room doc".
+- [ ] **Commerce prospect only: merchandising grid** on the listing (pinned
+  products with a badge, in-grid marketing tiles with position, width and
+  dates). See "Commerce prospect → the merchandising grid".
+Copy this list into the task plan as build steps and into the run sheet as
+beats. Leaving one out is the operator's call, said in chat, never Darwin's.
+
 1. **Ask the operator-owned decisions in ONE early message, and keep building
    whatever doesn't depend on them while waiting.** Never "lock" these alone,
    even under time pressure. Give the evidence and a recommendation, then let
@@ -948,6 +965,17 @@ room doc?"; built on several earlier demos, never written down as standard).
   Comments panel already open; a scripted selection shows no bubble.
 
 **Close-out**
+- **Standard pieces gate (blocking, before the hand-over message).** Check
+  each item of the default build plan on the real surface and list the
+  result in the hand-over: every created block has presets and its own
+  picture (script check: no component without `image`, no preset without
+  `image`, no picture hash used twice, every `preset_id` null); the
+  experiment runs and its Results tab shows the panels; the Ideation Room
+  doc shows its body and comments after a reload; for a commerce prospect, a
+  pin and a tile visibly move in the listing preview. Anything missing is
+  built before hand-over, not listed as "not done". (2026-12-15: a commerce
+  build reached the demo-script step with no grid, no Ideation Room doc and
+  7 blocks without presets; the operator found it by asking.)
 - **Hand-over block (always in the final message):** live URLs; "In the
   Visual Editor, the location dropdown must show 'Vercel' (pick it and
   hard-refresh if you see `page.liquid is missing`)"; what was verified on
