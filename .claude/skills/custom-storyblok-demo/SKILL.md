@@ -81,6 +81,70 @@ vars via CLI, wire both preview URLs into the CMS.
 > tracked skill. This file stays a generic process; memory supplies the
 > specifics at run time.
 
+## Intake — Darwin runs it at trigger, the operator never has to remember
+
+The operator should not have to list what a custom demo needs. When this
+skill triggers, Darwin researches first, then asks ONE round of questions
+with a recommendation on each, then builds straight through. (2026-12-16,
+retrospective on a retail build where the operator asked for ten standard
+pieces one by one, the last ones on demo day: "I don't wanna have to ask all
+of that next time, you're supposed to remind me.")
+
+**A. Research before asking (no questions yet, ~10 minutes)**
+- **Discovery calls:** pull them from Gong yourself (connector names vary;
+  discover them). List, with timestamps, what the prospect asked to see,
+  who decides, the attendees and their roles, and the tools they named.
+  Never wait for the operator to paste a transcript.
+- **Their live site** at 1440 and 375 (home, one listing/detail, one
+  editorial page): the resemblance delta (First five minutes, step 5) AND
+  the **localisation check** in `recipes.md` (folder vs field level).
+- **The space** via the MCP: example/demo mode, languages,
+  `use_translated_stories`, installed apps, Strata status, existing stories.
+- **Reuse:** which earlier demo already has each piece (registry).
+
+**B. One intake message, then build.** Use `AskUserQuestion` (max 4
+questions per card, so two cards at most) for the choices, and plain text
+for the evidence. Every question carries Darwin's recommendation, first
+and marked. Ask:
+1. **Audience and stations:** who attends (developers / marketing / both),
+   the demo date and slot, and the stations (default: the operator's standard
+   three, mapped to what discovery asked for).
+2. **Fidelity:** mirror their site (custom chrome, home, listing, detail) or
+   a branded starter; which page types.
+3. **Locale model:** the localisation finding and the recommendation
+   (field level / market folders / both), and which languages stay for an
+   AI-translation beat.
+4. **Optional modules** (multi-select, pre-tick what discovery supports;
+   each has a recipe in `recipes.md`):
+   - Commerce data: mock catalogue in Storefront format, or a real Shopify
+     development store.
+   - Merchandising grid (commerce only, ticked by default for commerce).
+   - Strata: search page + "You might also like" + "shop this page" + lab
+     page with "How this request works" panels; optional cited assistant.
+   - Figma → page: a Figma file built from the demo's blocks, for pasting
+     the link into Claude or running the Flowmotion page generator.
+   - Flowmotion automations.
+   - App view (one content API for web, iOS, Android).
+   - Agentic content operations (MCP prompts rehearsed, drafts only).
+5. **Pace:** build straight through and stop only at the resemblance gate
+   (default), or stop after each step.
+
+**C. Operator-only actions, all asked in that same message** (never one at
+a time later): create the space and turn example mode off; log the browser
+pane into Storyblok; request Strata activation if Strata is ticked; ask the
+owner of the shared analytics plugin to share it with the space; add an
+Anthropic key to Vercel if an assistant is ticked; pick the Flowmotion
+credential; approve creating a Shopify development store or Figma file if
+ticked.
+
+**D. Never asked, always built:** the "Default build plan" list under the
+kickoff checklist. Say in the intake message that it is included.
+
+**E. Write the answers** into `accounts/<customer>/handoff.md` (stations,
+modules, locale model, pace) and turn them into the task plan, the run sheet
+beats and later the demo script, so the script follows the agreed stations
+from the start.
+
 ## First five minutes — before anything else
 
 Two failures repeat across builds and both happen in the first minutes, so this
@@ -176,6 +240,14 @@ create a custom demo… make sure next time it's by default"):
   type, plus any landing/campaign type): fields `aiseo` (field type
   `sb-ai-seo`) and `analytics` (the shared mock-analytics field plugin) on
   their own tabs "AI SEO" and "Analytics". See "App tabs on page types".
+- [ ] **Space set-up:** Releases app installed (release preview checked in
+  the editor), scheduling and the approval workflow shown in the run sheet,
+  the A11Y check run once on the home, the starter's sample pages parked in
+  a `_starter-template` folder so the top level holds only the demo.
+- [ ] **Experiment arms that are obviously different:** one arm changes one
+  thing near the top of the page, and one arm is a whole different layout
+  (other hero, other block layouts, other section order), to show that a
+  variant can be a new experience, not a tweak.
 Copy this list into the task plan as build steps and into the run sheet as
 beats. Leaving one out is the operator's call, said in chat, never Darwin's.
 
@@ -353,6 +425,7 @@ while Darwin works — by the time the token is needed (step 6), it's ready.
    - **Path B: ask which framework/language** instead — the Storyblok CLI's
      `storyblok create` scaffolds and seeds the space itself in step 3, so no
      separate manual space-creation ask is needed.
+   - (The intake above already asked these; do not ask twice.)
    - **Both paths: ask which Shopify store** — reuse the shared SE-demo
      sandbox used elsewhere, or a customer-specific one? (The shared sandbox
      is a generic multi-tenant store with no vertical-specific catalog — fine
