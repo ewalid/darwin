@@ -1,5 +1,22 @@
 # Rules — languages, Dimensions, translation (read before any locale or routing work)
 
+**Markets come from evidence, one per real storefront**
+- List the prospect's real storefronts before modelling anything: hreflang
+  tags, locale prefixes in their URLs, the channel/site list of their current
+  CMS. Each storefront is a market folder (its own slugs, nav, site-config,
+  linked to the master as an alternate). Never add a market as a demo device
+  ("Belgium shows two languages in one market") without evidence it exists,
+  and never fold a real storefront into a field-level translation of
+  another. If you want to show a pattern they don't have yet (a two-language
+  market), present it as the "add a market" beat, labelled as such.
+- If their asks mention localized URLs, SEO-safe URLs or redirects, carry
+  their real localized slugs over (`/de/schmuck`, `/fr/bijoux`). That is in
+  scope from the first plan, never an optional extra.
+- (2026-12-16: built "NL master + an invented Belgium folder" while their five
+  storefronts sat as field translations; the operator asked "why only nl and
+  be? where is uk? france?" and "did they ask for translated slugs?". They
+  had, twice.)
+
 **Language**
 - Lock the locale model at kickoff and finish it. If an AI-translation beat is
   plausible, keep the languages in the space and mark copy fields

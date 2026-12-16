@@ -22,6 +22,8 @@ optional unless the operator removes it in chat. `gate` = checked by
 - [ ] Fake experiment on the final home: control + one-change arm + whole-new-layout arm, sample-data results (gate + hand) — `rules/standard-pieces.md`
 - [ ] Fake Ideation Room doc: body, shared, linked, 2–3 comments (gate) — `rules/standard-pieces.md`
 - [ ] Commerce prospect: merchandising grid (pins + tiles) (gate + hand) — `rules/blocks-and-design.md` "Commerce prospect"
+- [ ] Commerce prospect: product detail page from the mock catalogue (gallery, price, variants, add to bag, editable content below), product tiles link to it, and a commerce grid block driven by editor fields (category, sort, pins, sale only) (hand) — `phases/1-intake.md` module "Commerce data"
+- [ ] Markets = one folder per real storefront from evidence, with their localized slugs (hand) — `rules/language.md` "Markets come from evidence"
 - [ ] Responsive gate at 375 / 768 / 1024 on every page type and overlay (hand) — `phases/4-close-out.md`
 - [ ] Independent reviewer: resemblance (or chosen design) per page type (hand) — `phases/4-close-out.md`
 - [ ] Visual Editor checked by me: blank add, presets on hover, tabs (hand) — `phases/4-close-out.md`
@@ -96,3 +98,9 @@ create a custom demo… make sure next time it's by default"):
   variant can be a new experience, not a tweak.
 Copy this list into the task plan as build steps and into the run sheet as
 beats. Leaving one out is the operator's call, said in chat, never Darwin's.
+A vague answer ("keep some", "cut what you need") is not that call: reply
+with the lines as a multi-select and build every line until they pick. Any
+line that does get cut is named in the next message, never dropped silently
+(2026-12-16: "keep some" was read as licence to drop the product page and
+commerce grid without saying so; the operator asked "why did you skip
+this?").
