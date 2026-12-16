@@ -164,6 +164,16 @@ slugs = {s["full_slug"]: s for s in stories}
 home = slugs.get(args.home)
 report("PASS" if home else "FAIL", "Home story exists", args.home)
 
+# The page body offers only the demo's own sections (2026-12-16: the body
+# allowed every starter block, 58 in the picker, though the rule existed).
+if home:
+    root = next((c for c in comps if c["name"] == home.get("content_type")), None)
+    open_fields = [k for k, f in (root or {}).get("schema", {}).items()
+                   if f.get("type") == "bloks" and not f.get("restrict_components")]
+    report("FAIL" if open_fields else "PASS",
+           f"Home page type {home.get('content_type')} restricts its block fields to the demo's sections",
+           ", ".join(open_fields))
+
 def has_app_tabs(name):
     c = next((x for x in comps if x["name"] == name), None)
     vals = (c or {}).get("schema", {}).values()

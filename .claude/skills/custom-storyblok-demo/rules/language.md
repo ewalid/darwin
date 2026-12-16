@@ -52,6 +52,21 @@
   by a market folder as "translation of that page", honour `_storyblok_lang`,
   and strip the `de/` that Storyblok already adds to resolved links, or nav
   links come out as `/de/de/fr` (2026-10-06).
+- **A Dimensions clone keeps its internal links pointing at the master's
+  stories.** "Clone and translate with AI" translates the text, but every
+  story link still holds the master's uuid, so a cloned German page links
+  back into the Dutch storefront. Resolve story links to the alternate in the
+  current folder (same `group_id`, built once from a cdn stories listing)
+  before falling back to the linked story's own slug. Check it on one AI
+  clone: every chip and button stays in that storefront (2026-12-16).
+- **On a master page, the editor's language menu previews field
+  translations, not the storefront.** With one folder per storefront AND
+  space languages kept for AI translation, picking Deutsch on `nl/home`
+  previews `de/nl/home`: the master's German fields, a second German version
+  next to `de/home`. Show it inside that storefront's header and footer
+  (load `<lang>/site-config`), and print an editor-only line saying the live
+  German page is the `de/` story, opened from the Dimensions tab. Never
+  leave Dutch chrome around German body text (2026-12-16).
 - Field-level translation needs `use_translated_stories` **off** (on: both
   `?language=` and `<lang>/<slug>` 404). Not universal: on 2026-12-08 a space
   with it ON served `?language=` on folder stories with 200. Test the CDN
