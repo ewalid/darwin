@@ -109,8 +109,16 @@ and marked. Ask:
 1. **Audience and stations:** who attends (developers / marketing / both),
    the demo date and slot, and the stations (default: the operator's standard
    three, mapped to what discovery asked for).
-2. **Fidelity:** mirror their site (custom chrome, home, listing, detail) or
-   a branded starter; which page types.
+2. **Design approach** (one of):
+   - **Mirror their site:** custom chrome, home, listing, detail, judged
+     side by side against the live site (resemblance gate).
+   - **Complete redesign:** do not clone their site. Claude Design
+     generates a redesign from their brand (logo, colours, type, photos),
+     the operator picks a direction, Claude Code codes it as the demo's
+     blocks. The resemblance gate is replaced by "matches the chosen
+     design" (recipe "Complete redesign").
+   - Branded starter (rare: content-only demos belong to `storyblok-content`).
+   Plus which page types.
 3. **Locale model:** the localisation finding and the recommendation
    (field level / market folders / both), and which languages stay for an
    AI-translation beat.
@@ -126,9 +134,11 @@ and marked. Ask:
    - Flowmotion automations.
    - App view (one content API for web, iOS, Android).
    - Agentic content operations (MCP prompts rehearsed, drafts only).
-   - Redesign "wow" moment: a redesigned version of their site, explored
-     with Claude Design, shown as an experiment arm or a second theme of the
-     same blocks.
+   - **Layout redesign** (with a mirror build): every block gets an extra
+     "Redesign" layout value designed with Claude Design, and a
+     `home-redesign` story built from those layouts shows what a redesign
+     of their home would look like with the same blocks and content (recipe
+     "Layout redesign").
 5. **Pace:** build straight through and stop only at the resemblance gate
    (default), or stop after each step.
 
@@ -143,10 +153,53 @@ ticked.
 **D. Never asked, always built:** the "Default build plan" list under the
 kickoff checklist. Say in the intake message that it is included.
 
-**E. Write the answers** into `accounts/<customer>/handoff.md` (stations,
+**E. Readiness check, then launch the parallel agents.** Once the plan is
+agreed, check the space has everything the plan needs before splitting the
+work (see "Parallel build: readiness check, then agents").
+
+**F. Write the answers** into `accounts/<customer>/handoff.md` (stations,
 modules, locale model, pace) and turn them into the task plan, the run sheet
 beats and later the demo script, so the script follows the agreed stations
 from the start.
+
+## Parallel build: readiness check, then agents
+
+Once the intake answers are in and the plan is written down, run the build
+as parallel agents instead of one long thread (operator decision,
+2026-12-16). On a retail build, two agents splitting the block layouts
+saved real time; starting parallel before the foundations existed would
+have produced conflicts.
+
+**1. Readiness check (blocking, before any agent starts).** Check with the
+MCP and the repo, and list what is missing as operator asks in one message:
+- Space: example mode off; `domain` and environments on the Vercel URL
+  (re-read); languages as agreed; apps the plan needs installed (Releases,
+  AI SEO, analytics plugin shared, AI translation, Strata enabled and
+  indexing); approval workflow present; asset folders created.
+- Access: browser pane logged into Storyblok; Vercel env vars set; any
+  Anthropic key, Flowmotion credential, Shopify store or Figma file the
+  modules need.
+- Repo: deployed and rendering, schema scripts runnable, shared wrapper
+  (Style/Visibility tabs, layout modifier, theme roles) and site chrome
+  committed. Agents copy these; they must exist first.
+- Research: resemblance delta (or chosen design), catalogue data, discovery
+  facts written in the handoff, so briefs carry facts, not guesses.
+
+**2. Foundations stay in this thread** (about the first hour): repo and
+deploy, space settings, shared wrapper and theme, header/footer, the first
+reference block. Everything else depends on them.
+
+**3. Then launch 3–5 agents at once**, each with a disjoint file list, one
+reference block to copy, the component contract, and what "done" means:
+e.g. listing + detail pages; home blocks; Strata (product stories, search,
+lab); Figma file; redesign layouts or design; presets and screenshots.
+Run the independent reviewer, the responsive gate and the Visual Editor
+checks as separate agents that built nothing.
+
+**4. Keep the single writers with the main thread:** Storyblok schema
+pushes, preset writes and deploys. Agents hand back schema specs; the main
+thread pushes them one at a time (parallel pushes overwrite each other's
+fields). Commit when agents finish (see "Parallel builder agents").
 
 ## First five minutes — before anything else
 
@@ -243,6 +296,11 @@ create a custom demo… make sure next time it's by default"):
   type, plus any landing/campaign type): fields `aiseo` (field type
   `sb-ai-seo`) and `analytics` (the shared mock-analytics field plugin) on
   their own tabs "AI SEO" and "Analytics". See "App tabs on page types".
+- [ ] **Block library page**, always: one `noindex` page with every block
+  and each of its layouts and main variants under numbered dividers, built
+  as soon as the blocks exist and updated with every new block or layout.
+  It doubles as the source for preset screenshots and as the reviewer's and
+  responsive gate's checklist. See "Component library page" under Close-out.
 - [ ] **Space set-up:** Releases app installed (release preview checked in
   the editor), scheduling and the approval workflow shown in the run sheet,
   the A11Y check run once on the home, the starter's sample pages parked in

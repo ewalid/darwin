@@ -102,30 +102,39 @@ Real store:
   the editor pickers (datasources synced from collections) stay the same.
 - Say in the demo that it is a demo store with their public products.
 
-## Redesign "wow" moment (Claude Design)
+## Complete redesign (instead of mirroring)
 
-Goal: show that the same content and blocks can wear a bolder design without
-a rebuild, the "what your site could look like" moment. It sits next to
-the faithful mirror, never instead of it: the resemblance gate still applies
-to the mirror.
+Goal: show the prospect a site that could be theirs after a replatform,
+not a copy of today's. Claude Design designs, Claude Code builds.
+- Claude Design now lives inside Claude (a Design artifact via the
+  artifacts guide, intent "design"); standalone claude.ai/design closed in
+  Dec 2026, so do not send the operator there.
+- Inputs: their real logo, colours, typography, photography and content,
+  plus what discovery asked for. No invented claims, offers or prices.
+- Generate 2–3 directions for the home (desktop and phone); the operator
+  picks one (design direction is their call). Then the other page types in
+  the chosen direction.
+- Code it as the demo's blocks with the normal contract (layouts, Style /
+  Visibility tabs, presets, responsive gate). The resemblance gate becomes
+  "matches the chosen design": the independent reviewer compares the build
+  to the Claude Design frames at 1440 and 375.
 
-Build:
-- Explore 2–3 directions with Claude Design (now inside Claude: a Design
-  artifact via the artifacts guide, intent "design"), from their real logo,
-  colours, typography and photography, on their home page first.
-  Standalone claude.ai/design closed in Dec 2026; do not send the operator
-  there.
-- The operator picks one (design direction is their call). No invented
-  claims or offers in the copy.
-- Implement it as a **theme of the same blocks** (a site-config theme switch
-  or a `theme` option per page), not as new blocks, so the story is "same
-  content, new look, no migration". Respect the block contract and the
-  responsive gate.
-- Show it as an experiment arm ("redesign vs current") or a side-by-side
-  in the Visual Editor. Keep the mirror as the default site.
+## Layout redesign (next to a mirror build)
 
-Ask at intake: which page(s), and how far from their brand (evolution vs
-bold).
+Goal: in a mirror build, show what a redesign of their home would look like
+with the same blocks and the same content, so "redesign" reads as a layout
+choice, not a rebuild.
+- Design one "Redesign" direction with Claude Design from their brand.
+- Add a **Redesign** value to every section block's Layout field (hero,
+  rails, banners, tiles, posts, SEO text, header if useful), coded as a
+  `block--layout-redesign` modifier, designed at 375–1440, with presets and
+  picker screenshots like every other layout.
+- Create a `home-redesign` story: a copy of the final home with every
+  block switched to its Redesign layout (no content changes). Publish it,
+  `noindex`.
+- Show it side by side with the home, and optionally as an experiment arm
+  ("redesign vs current").
+- Add every Redesign layout to the block library page.
 
 ## Agentic content operations
 
