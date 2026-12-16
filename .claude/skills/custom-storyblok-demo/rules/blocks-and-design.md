@@ -314,3 +314,10 @@ third-party image host and back — each hop forces re-wire, re-publish,
 and re-check. If a third-party URL must be used temporarily, never leave
 Cloudinary-style `f_auto` / `q_auto` transforms on **SVG** logos (they
 corrupt or 404); strip transforms or re-host the SVG on the CMS CDN.
+
+- **Migrated media: check each file against its slot.** After importing the
+  prospect's media, open every video and image slot at 375 and 1440 and read
+  the file's own size: a portrait mobile file on the desktop hero looks like
+  low quality, not like a wrong file (2026-12-16: the operator asked for a
+  "high-quality download" when the desktop hero was playing the 760×1140
+  mobile file).

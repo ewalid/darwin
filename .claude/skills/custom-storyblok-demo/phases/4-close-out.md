@@ -1,5 +1,14 @@
 # Phase 4 — Close-out gates (read before the hand-over message)
 
+- **Before the prospect gets access** (the operator may share the space at any
+  point, so build it clean, not clean it at the end): the gate's market and
+  cleanliness checks pass; the page body offers only the demo's own blocks;
+  site config holds no starter links or buttons; unused starter fields are
+  removed from page types; the editor language is set back to the master;
+  no rehearsal drafts outside `migration/`; workflow stages set by someone
+  else are left alone and named in the hand-over (2026-12-16: two passes of
+  clean-up after access was given, each finding starter leftovers).
+
 Part of `custom-storyblok-demo`. Run `../demo-gate.py` first; it scripts the checks marked (gate) below.
 
 **Close-out**

@@ -117,3 +117,11 @@ kit"): copy its lib, routes, content script and flow exports, strip the brand.
   types actually on the workflow.
 - Avoid "create the other brand's version" unless that brand has governed
   content of its own: the AI would have to invent it.
+
+## Empty answers
+
+Strata can answer with no hits for a while after a burst of publishes (it
+re-indexes on publish). The server route retries once after ~700 ms when it
+gets zero hits, and the lab shows "No products found" only after that
+(2026-12-16: every suggestion came back empty right after a bulk clean-up).
+Do bulk publishing before rehearsing Strata, not between rehearsal and demo.

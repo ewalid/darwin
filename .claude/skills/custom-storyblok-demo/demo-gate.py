@@ -265,6 +265,70 @@ if preview and home and langs:
             report("PASS" if st == 200 else "FAIL", f"Published {mh} in {l} answers 200", str(st))
     report("CHECK", "Click the language switcher in every language on one market page of the deployed site")
 
+# ---- markets: versions and nav links (2026-12-16: dead nav links, a market
+# nav pointing at its home instead of What's New, master pages missing in a
+# market; each was found by the operator or late, never by the gate) -------
+mk = [x for x in args.markets.split(",") if x]
+master = args.home.split("/")[0] if "/" in args.home else ""
+all_pages = [s for s in stories if not s.get("is_folder")]
+by_uuid = {s.get("uuid"): s for s in all_pages}
+if mk and master:
+    groups = {}
+    for s in all_pages:
+        groups.setdefault(s.get("group_id"), []).append(s)
+    missing = []
+    for s in all_pages:
+        if s["full_slug"].startswith(master + "/") and s.get("content_type") != "site-config":
+            have = {x["full_slug"].split("/")[0] for x in groups.get(s.get("group_id"), []) if x.get("published")}
+            missing += [f"{s['full_slug']} -> {m}" for m in mk if m not in have]
+    report("FAIL" if missing else "PASS", "Every master page has a published version in each market",
+           ", ".join(missing[:15]))
+
+    def nav_links(folder):
+        sc = slugs.get(f"{folder}/site-config")
+        if not sc:
+            return None
+        out = []
+        def walk(n):
+            if isinstance(n, list):
+                for x in n:
+                    walk(x)
+            elif isinstance(n, dict):
+                if n.get("linktype") == "story" and n.get("id"):
+                    out.append(n)
+                for v in n.values():
+                    walk(v)
+        walk(mapi(f"/stories/{sc['id']}").get("story", {}).get("content", {}))
+        return out
+
+    master_nav = nav_links(master) or []
+    bad = []
+    for m in [master] + mk:
+        links = nav_links(m)
+        if links is None:
+            continue
+        for i, link in enumerate(links):
+            t = by_uuid.get(link.get("id"))
+            if not t or not t.get("published"):
+                bad.append(f"{m}: {link.get('cached_url') or link.get('id')} missing or draft")
+            elif not t["full_slug"].startswith(m + "/"):
+                bad.append(f"{m}: -> {t['full_slug']} (other storefront)")
+            elif m != master and i < len(master_nav):
+                mt = by_uuid.get(master_nav[i].get("id"))
+                if mt and mt.get("group_id") != t.get("group_id"):
+                    bad.append(f"{m}: link {i + 1} -> {t['full_slug']}, master -> {mt['full_slug']}")
+    report("FAIL" if bad else "PASS", "Storefront links point to published pages in the same storefront, matching the master",
+           "; ".join(bad[:10]))
+
+# ---- clean for prospect access ---------------------------------------------
+folders = [s for s in stories if s.get("is_folder")]
+empty = [f["full_slug"] for f in folders if not any(s.get("parent_id") == f["id"] for s in stories)]
+report("FAIL" if empty else "PASS", "No empty folders", ", ".join(empty))
+drafts = [s["full_slug"] for s in all_pages
+          if not s.get("published") and not s["full_slug"].startswith(("_starter-template", "migration/"))]
+report("CHECK" if drafts else "PASS", "No unpublished page outside _starter-template/ and migration/ (or say why)",
+       ", ".join(drafts[:15]))
+
 # ---- commerce ---------------------------------------------------------------
 if args.commerce:
     grid = [c["name"] for c in comps if any(k in json.dumps(c.get("schema") or {}) for k in ('"pins"', '"pinned', '"tiles"'))]

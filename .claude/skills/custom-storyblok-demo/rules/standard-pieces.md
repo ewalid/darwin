@@ -117,3 +117,27 @@ retail demo; the script is in that demo's `demo-build/` (registry).
   invented offer. Do not pre-build the page the live beat creates.
 - **Run sheet beat:** create a new story in the folder live, fill steps 1–5,
   contrast with the free page builder beat. Reset: delete that story.
+
+## Cart and my account (commerce prospects, always built)
+
+Cart and account pages exist in every storefront from the first build, not
+on request (2026-12-16: asked for after the demo, when the prospect already
+had access). Both are blocks with a Layout and presets, every label a field.
+- **Cart:** lines from a mock cart in local storage (seeded with two
+  products, "add to bag" on every tile and the product page, count badge in
+  the header), quantity and remove, free-shipping progress, totals, a side
+  column that takes editorial blocks, marketing tiles placed between lines
+  by position, and a product rail below.
+- **My account:** rich text and tiles accept customer variables
+  (`{first_name} {last_name} {full_name} {email} {city} {points}
+  {member_since} {order_count}`), listed under the field; one mock customer
+  per storefront; orders, favourites and details from mock data with
+  toggles; editorial blocks around them.
+
+## Live migration beat
+
+The script that imports a page from the prospect's current CMS writes into a
+`migration/` folder by default and never overwrites a demo page. A `--write`
+mode that targets the real pages is for set-up only, never run on stage
+(2026-12-16: the home import would have wiped the experiment and the grid
+from the demo home). Rehearse into a throwaway slug and delete it after.

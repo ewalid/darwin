@@ -124,3 +124,8 @@ descriptions.
   `read_network_requests` (base64 fonts) and rarely a screenshot.
 - **Don't churn MCP `search`** for the rows in the MCP-gaps table; go straight
   to the Management API for exactly those, and use the MCP for everything else.
+
+- **Bulk publish meets workflow stages.** A story in a stage without
+  publish rights returns 422 "not allowed to publish at this workflow stage".
+  Save it as a draft, never move the stage in a script, and name it in the
+  hand-over: someone may have set it on purpose (2026-12-16).

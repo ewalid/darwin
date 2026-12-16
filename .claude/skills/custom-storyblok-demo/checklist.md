@@ -23,6 +23,10 @@ optional unless the operator removes it in chat. `gate` = checked by
 - [ ] Fake Ideation Room doc: body, shared, linked, 2–3 comments (gate) — `rules/standard-pieces.md`
 - [ ] Commerce prospect: merchandising grid (pins + tiles) (gate + hand) — `rules/blocks-and-design.md` "Commerce prospect"
 - [ ] Commerce prospect: product detail page from the mock catalogue (gallery, price, variants, add to bag, editable content below), product tiles link to it, and a commerce grid block driven by editor fields (category, sort, pins, sale only) (hand) — `phases/1-intake.md` module "Commerce data"
+- [ ] Commerce prospect: shopper filter bar on the grid (category with counts, price, sale, in stock, sort) and marketing tiles placed inside the grid (hand) — `rules/blocks-and-design.md` "Commerce prospect"
+- [ ] Commerce prospect: cart and my-account pages in every storefront, editable labels, editorial side column, marketing tiles between cart lines, customer variables (`{first_name}`, `{last_name}`, `{email}`, `{points}`…) in account copy (hand) — `rules/standard-pieces.md` "Cart and my account"
+- [ ] Every master page has a published version in each market, and every storefront link stays in its storefront and matches the master (gate) — `rules/language.md`
+- [ ] Clean for prospect access: no empty folders, no stray drafts, no starter links in site config, page body offers only the demo's blocks, editor language back to the master (gate + hand) — `phases/4-close-out.md` "Before the prospect gets access"
 - [ ] Markets = one folder per real storefront from evidence, with their localized slugs (hand) — `rules/language.md` "Markets come from evidence"
 - [ ] Responsive gate at 375 / 768 / 1024 on every page type and overlay (hand) — `phases/4-close-out.md`
 - [ ] Independent reviewer: resemblance (or chosen design) per page type (hand) — `phases/4-close-out.md`
