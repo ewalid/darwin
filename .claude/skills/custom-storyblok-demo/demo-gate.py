@@ -137,8 +137,14 @@ for c in mine:
 report("FAIL" if dup else "PASS", "No two blocks share a picture", "; ".join(dup))
 
 skip = {x for x in args.skip_layout.split(",") if x}
-sections = [c for c in mine if not c.get("is_root") and c["name"] not in skip and any(
-    k in (c.get("schema") or {}) for k in ("background", "space_above", "space_below"))]
+# Section = any page-level block of this demo. Items (blocks that only live
+# inside another block) are recognised by their group name containing "item".
+# The old test looked for background/spacing fields and found 0 sections on a
+# build without them, so the check passed with nothing checked (2026-12-16).
+_st, _g = get(f"{MAPI}/component_groups")
+item_groups = {g["uuid"] for g in ((_g or {}).get("component_groups") or []) if "item" in g["name"].lower()}
+sections = [c for c in mine if not c.get("is_root") and c["name"] not in skip
+            and c.get("component_group_uuid") not in item_groups]
 no_layout = [c["name"] for c in sections if not any(
     k == "layout" and v.get("type") == "option" and len(v.get("options") or []) >= 2
     for k, v in (c.get("schema") or {}).items())]
@@ -241,8 +247,12 @@ if preview and home and langs:
         report("PASS" if st == 200 else "FAIL", f"Published {args.home} in {l} answers 200 on the content API", str(st))
     for m in [x for x in args.markets.split(",") if x]:
         for l in langs:
-            st, _ = get(f"{CDN}/stories/{m}/{args.home}?language={l}&version=published&token={preview}", auth=False)
-            report("PASS" if st == 200 else "FAIL", f"Published {m}/{args.home} in {l} answers 200", str(st))
+            # Market home = <market>/<home's last segment>: "de/home" both when the
+            # home is "home" (Dimensions) and when it is "nl/home" (one folder per
+            # storefront). Joining the full home slug gave "de/nl/home" (2026-12-16).
+            mh = f"{m}/{args.home.split('/')[-1]}"
+            st, _ = get(f"{CDN}/stories/{mh}?language={l}&version=published&token={preview}", auth=False)
+            report("PASS" if st == 200 else "FAIL", f"Published {mh} in {l} answers 200", str(st))
     report("CHECK", "Click the language switcher in every language on one market page of the deployed site")
 
 # ---- commerce ---------------------------------------------------------------

@@ -64,10 +64,23 @@ skipped; the operator asked for this structure).
 1. **Intake first.** Research (Gong, their live site incl. how it is
    localised, the space), then ONE round of questions with recommendations,
    operator-only asks batched in the same message. Never make the operator
-   list what a demo needs.
+   list what a demo needs. That round always carries the modules
+   multi-select from `phases/1-intake.md` step 4 (Strata, Figma, app view…),
+   even when time is short (2026-12-16: skipped, Strata built last-minute).
 2. **The task plan is `checklist.md`.** Copy every "Always built" line plus
    one line per ticked module into `update_plan` at kickoff. A line leaves
    the plan only when the operator says so in chat.
+   **A short deadline never cuts a line.** It changes the order and the
+   number of agents, nothing else. Never put checklist lines in a question
+   as things to cut ("cut them for today?"): that turns the operator's call
+   into my proposal. Say what fits by when, then build all of it.
+   (2026-12-16: a 4-hour build offered presets, template folder, block
+   library and Ideation doc as a cut, and the operator finished them in
+   another tool before the demo.)
+   **Run `demo-gate.py` early, not only at hand-over:** at the end of
+   standup, after each agent wave, and after every context summary. Its
+   FAIL lines are the remaining plan; re-read `checklist.md` at the same
+   moments, since a summary keeps the plan but not the rules behind it.
 3. **Readiness check, then parallel agents.** Foundations (repo, deploy,
    space settings, shared wrapper, chrome, a reference block) in the main
    thread; then 3–5 agents, each briefed with `agent-brief.md`. Schema

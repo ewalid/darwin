@@ -81,7 +81,7 @@ and marked. Ask:
 3. **Locale model:** the localisation finding and the recommendation
    (field level / market folders / both), and which languages stay for an
    AI-translation beat.
-4. **Optional modules** (multi-select, pre-tick what discovery supports;
+4. **Optional modules** — always asked, also under time pressure (multi-select, pre-tick what discovery supports;
    each has a recipe in `recipes.md`):
    - Commerce data: mock catalogue in Storefront format, or a real Shopify
      development store.
@@ -120,3 +120,10 @@ work (see "Parallel build: readiness check, then agents").
 modules, locale model, pace) and turn them into the task plan, the run sheet
 beats and later the demo script, so the script follows the agreed stations
 from the start.
+
+
+**When the demo is close (same day).** Say what can be ready by when and
+plan more parallel agents. Do not offer the "Always built" lines of
+`checklist.md` as cuts in the intake questions; only the operator removes a
+line, unprompted, in chat. Modules are the only thing time trims, and the
+operator picks which.
