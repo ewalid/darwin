@@ -173,7 +173,9 @@ have produced conflicts.
 **1. Readiness check (blocking, before any agent starts).** Check with the
 MCP and the repo, and list what is missing as operator asks in one message:
 - Space: example mode off; `domain` and environments on the Vercel URL
-  (re-read); languages as agreed; apps the plan needs installed (Releases,
+  (re-read); languages as agreed (if Dimensions is installed or market
+  folders exist, the four Dimensions steps under "Language" are done and the
+  language gate passes); apps the plan needs installed (Releases,
   AI SEO, analytics plugin shared, AI translation, Strata enabled and
   indexing); approval workflow present; asset folders created.
 - Access: browser pane logged into Storyblok; Vercel env vars set; any
@@ -995,6 +997,23 @@ them without being asked and say in the plan that they are applied.
   moves in the room; a pre-made copy spoils the beat and leaves the same page
   twice in the tree. Prepare the brief/prompt instead, and verify the
   mechanism on a throwaway you remove afterwards (2026-10-06).
+- **Installing Dimensions (or creating market folders) is a code change, not
+  only a space setting.** The task that installs it also, in the same step:
+  1. makes the router read `<lang>/<market>/<page>` as "the `<lang>`
+     translation of `<market>/<page>`" (and `<market>/<page>` as the
+     default language), honouring `_storyblok_lang`;
+  2. makes the field-level language switcher build its links as
+     `/<lang>/<market>/<page>` on folder pages (never `/<lang>/<page>`,
+     never `/<market>/<lang>/…`), and keep the current page;
+  3. strips the language prefix Storyblok already adds to resolved links
+     (no `/de/de/fr`) and derives market and language lists from the space,
+     not a hardcoded array;
+  4. re-runs the language gate below, draft AND published, and clicks the
+     switcher once per language on one folder page in the deployed site.
+  The task is not done until step 4 passes. (Operator, 2026-12-16: "it often
+  happens that after installing Dimensions you forget to make the code
+  changes … the language switcher (field level) … gets you a 404". Third
+  report after 2026-10-06 and 2026-12-03, so it is tied to the install now.)
 - **Market folders AND field-level translation in one space** (Dimensions
   folders `fr/ de/ es/` whose pages also get translated field by field): the
   Visual Editor previews a translation as `<lang>/<full_slug>`, e.g.

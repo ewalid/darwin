@@ -6,6 +6,7 @@ Session-level narrative detail lives in `memory.md` (local-only, git-ignored);
 this file is the short, skimmable, **name-free** "what changed and when" record
 that is safe to share with colleagues. Update it alongside any `improve:` commit.
 
+- 2026-12-16 — custom-storyblok-demo: installing Dimensions now carries its four code changes (router, field-level switcher links, link prefix, gate draft+published + switcher click) in the same task and in the readiness check; layout redesign covers the site-config header and footer with a per-page Site chrome option.
 - 2026-12-16 — custom-storyblok-demo: intake design approach is mirror vs complete redesign (Claude Design designs, Claude Code codes); new Layout redesign module (a Redesign layout on every block + a home-redesign story); block library page always built; new phase: readiness check of the space, then parallel agents (foundations and schema pushes stay in the main thread).
 - 2026-12-16 — custom-storyblok-demo: intake offers a redesign "wow" module (directions explored with Claude Design, implemented as a theme of the same blocks, shown as an experiment arm); recipe added.
 - 2026-12-16 — custom-storyblok-demo: new Intake section run at trigger (research Gong + live site + space first, then one round of questions: audience/stations, fidelity, locale model, optional modules, operator-only actions, pace); default build plan adds space set-up and a whole-new-layout experiment arm; new recipes.md (localisation check, Strata, Figma → page, fake Shopify store, agentic ops).

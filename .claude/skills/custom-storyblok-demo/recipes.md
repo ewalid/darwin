@@ -129,12 +129,19 @@ choice, not a rebuild.
   rails, banners, tiles, posts, SEO text, header if useful), coded as a
   `block--layout-redesign` modifier, designed at 375–1440, with presets and
   picker screenshots like every other layout.
+- **The site chrome too:** the header and footer live in site-config, so
+  give their blocks (strip, menu, header bar, footer columns) a Redesign
+  layout as well, plus a page-level **Site chrome** option (Default /
+  Redesign) that the layout reads, so only pages set to Redesign show the
+  redesigned header and footer. A home in a new layout under the old header
+  is not a redesign.
 - Create a `home-redesign` story: a copy of the final home with every
-  block switched to its Redesign layout (no content changes). Publish it,
-  `noindex`.
+  block switched to its Redesign layout and Site chrome = Redesign (no
+  content changes). Publish it, `noindex`.
 - Show it side by side with the home, and optionally as an experiment arm
   ("redesign vs current").
-- Add every Redesign layout to the block library page.
+- Add every Redesign layout, header and footer included, to the block
+  library page, and check the redesigned header's phone menu at 375.
 
 ## Agentic content operations
 
