@@ -126,6 +126,9 @@ and marked. Ask:
    - Flowmotion automations.
    - App view (one content API for web, iOS, Android).
    - Agentic content operations (MCP prompts rehearsed, drafts only).
+   - Redesign "wow" moment: a redesigned version of their site, explored
+     with Claude Design, shown as an experiment arm or a second theme of the
+     same blocks.
 5. **Pace:** build straight through and stop only at the resemblance gate
    (default), or stop after each step.
 

@@ -102,6 +102,31 @@ Real store:
   the editor pickers (datasources synced from collections) stay the same.
 - Say in the demo that it is a demo store with their public products.
 
+## Redesign "wow" moment (Claude Design)
+
+Goal: show that the same content and blocks can wear a bolder design without
+a rebuild, the "what your site could look like" moment. It sits next to
+the faithful mirror, never instead of it: the resemblance gate still applies
+to the mirror.
+
+Build:
+- Explore 2–3 directions with Claude Design (now inside Claude: a Design
+  artifact via the artifacts guide, intent "design"), from their real logo,
+  colours, typography and photography, on their home page first.
+  Standalone claude.ai/design closed in Dec 2026; do not send the operator
+  there.
+- The operator picks one (design direction is their call). No invented
+  claims or offers in the copy.
+- Implement it as a **theme of the same blocks** (a site-config theme switch
+  or a `theme` option per page), not as new blocks, so the story is "same
+  content, new look, no migration". Respect the block contract and the
+  responsive gate.
+- Show it as an experiment arm ("redesign vs current") or a side-by-side
+  in the Visual Editor. Keep the mirror as the default site.
+
+Ask at intake: which page(s), and how far from their brand (evolution vs
+bold).
+
 ## Agentic content operations
 
 - Two rehearsed prompts: one read (list the blocks and what they are for),
