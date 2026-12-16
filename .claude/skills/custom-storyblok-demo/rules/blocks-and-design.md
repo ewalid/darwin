@@ -50,8 +50,8 @@ them without being asked and say in the plan that they are applied.
     its parent example. Never reuse the parent section's picture. Upload the
     pictures into their own "Preset previews" asset folder, not the root.
     (2026-12-10: page crops at 0.6 scale, cut at 1000 px, with items reusing
-    the section's shot; the operator asked for "real images like on the
-    Virgin space", which used element screenshots.)
+    the section's shot; the operator asked for "real images like on an earlier
+    demo space", which used element screenshots.)
   - **Full (on request, or for a technical audience):** General, **Style**
     (background colour/custom/image/video with overlay, text colour, inner
     and **outer spacing**, alignment, width, shape, title size), **Mobile**
