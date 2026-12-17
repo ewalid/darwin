@@ -160,7 +160,9 @@ if args.layout_redesign:
 stories = mapi_all("/stories", "stories")
 for s_ in stories:
     s_["full_slug"] = s_["full_slug"].rstrip("/")
-slugs = {s["full_slug"]: s for s in stories}
+# A folder and its start page can share a full_slug; the folder wins (it holds the content-type lock).
+slugs = {s["full_slug"]: s for s in stories if not s.get("is_folder")}
+slugs.update({s["full_slug"].rstrip("/"): s for s in stories if s.get("is_folder")})
 home = slugs.get(args.home)
 report("PASS" if home else "FAIL", "Home story exists", args.home)
 
