@@ -110,6 +110,14 @@ descriptions.
 - **Space-setting changes and the CDN cache.** After changing a space setting
   (languages, translated stories), cached 404s keep being served until the
   cache version bumps — republish any clean story to force it.
+- **Bynder field (`storyblok-bynder`) written by API.** Two things the editor
+  needs that the site does not: the field option `assetTypes` must be a JSON
+  array string (`["IMAGE"]`, or empty for all) — `image` shows "Invalid
+  Option" on every Bynder field; and each stored asset needs
+  `files.thumbnail.url` (the webImage URL works) next to `webImage` and
+  `transformBaseUrl`, or the field shows a blank file icon instead of the
+  photo. The site renders fine either way, so check it in the editor
+  (2026-12-17).
 
 ## Efficiency notes (what changed after the first run, and why)
 

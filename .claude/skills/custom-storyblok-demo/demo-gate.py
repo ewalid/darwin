@@ -202,8 +202,10 @@ for t in sorted(page_types):
     report("PASS" if seo else "FAIL", f"AI SEO field on page type {t}")
     report("PASS" if ana else "FAIL", f"Analytics field on page type {t}")
 
+# Library slugs are often in the prospect's language (bibliotheek, bibliothek...).
+LIBRARY_WORDS = ("library", "component", "kit", "bibliot", "blokken", "bausteine", "composant", "componente")
 lib = slugs.get(args.library_slug) if args.library_slug else next(
-    (s for s in stories if any(w in s["full_slug"] for w in ("library", "component", "kit")) and not s.get("is_folder")), None)
+    (s for s in stories if any(w in s["full_slug"] for w in LIBRARY_WORDS) and not s.get("is_folder")), None)
 report("PASS" if lib and lib.get("published") else "FAIL", "Block library page exists and is published",
        lib["full_slug"] if lib else "not found")
 if lib and preview:
