@@ -6,6 +6,7 @@ Session-level narrative detail lives in `memory.md` (local-only, git-ignored);
 this file is the short, skimmable, **name-free** "what changed and when" record
 that is safe to share with colleagues. Update it alongside any `improve:` commit.
 
+- 2026-12-17: process-customer + custom-demo plan on a new account; Notion Accounts DB row created; brief and plan local-only.
 - 2026-12-17 — custom-storyblok-demo: demo gate finds a block library page by localized slug words too (a Dutch slug failed the check); API notes cover the Bynder field: `assetTypes` as a JSON array and `files.thumbnail` on stored assets, both only visible in the editor.
 - 2026-12-17 — demo gate: a folder and its start page share a full_slug once trailing slashes are stripped; the slug lookup now lets the folder win, so the template-folder lock check reads the folder (it reported a locked folder as unrestricted).
 - 2026-12-16 — custom-storyblok-demo retrospective: demo-gate.py now checks every master page has a published version per market, every storefront link stays in its storefront and matches the master, no empty folders, no stray drafts; checklist adds shopper filters + in-grid tiles, cart and my-account (customer variables) for commerce prospects, and a clean-for-prospect-access line; rules for migrated media vs slot, live migration into migration/ only, Strata retry on empty answers, workflow stages in bulk publish. component-reuse registry updated.
