@@ -69,6 +69,14 @@ CMS-specific nouns for that product's equivalents.
 
 3. **List components needed**, each tied to a specific station/pain
    point — fields, not just names, where that's known from the brief.
+   **Product, PIM or commerce data: use the house pattern, don't design a
+   new one.** Products are mocked in the demo's own code (a JSON file of the
+   prospect's public products), served by our API routes in a third-party
+   vendor's API shape, and picked in the editor through a simulated
+   integration (see `custom-storyblok-demo` rules/blocks-and-design.md
+   "mock PIM" and recipes.md). Name the vendor shape; that's the only
+   decision. (2026-12-21: a plan designed a bespoke "mock PIM" station from
+   scratch; the operator: "as we always do".)
 
 4. **Front-end wiring — and which skill actually builds it.** Flag
    explicitly whether the stations need:
@@ -124,6 +132,11 @@ steps 3-6. If asked to execute directly:
   misconfigured demo space is worse than none.
 
 ## Guardrails
+
+- **No time budgets, schedules or countdowns** in the plan or the chat
+  ("4h40 left", "12:30–13:00 …", cut-by-time lists). Timing is the
+  operator's call. (2026-12-21, operator: "stop it with the time, let me
+  worry about this.")
 
 - Never write to a live product environment (e.g. a Storyblok space)
   without a preview + explicit OK
