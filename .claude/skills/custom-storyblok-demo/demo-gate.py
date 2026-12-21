@@ -78,12 +78,16 @@ def mapi(path):
 
 
 def mapi_all(path, key):
-    out, page = [], 1
+    # /components and /presets ignore `page` and return everything on every page: past 100 items a
+    # "fewer than 100" stop never comes, so stop when a page brings nothing new (2026-12-21).
+    out, seen, page = [], set(), 1
     while True:
         sep = "&" if "?" in path else "?"
-        batch = mapi(f"{path}{sep}per_page=100&page={page}").get(key, [])
+        raw = mapi(f"{path}{sep}per_page=100&page={page}").get(key, [])
+        batch = [x for x in raw if x.get("id") not in seen]
+        seen.update(x.get("id") for x in batch)
         out += batch
-        if len(batch) < 100:
+        if len(raw) < 100 or not batch:
             return out
         page += 1
 
@@ -204,8 +208,18 @@ for t in sorted(page_types):
 
 # Library slugs are often in the prospect's language (bibliotheek, bibliothek...).
 LIBRARY_WORDS = ("library", "component", "kit", "bibliot", "blokken", "bausteine", "composant", "componente")
-lib = slugs.get(args.library_slug) if args.library_slug else next(
-    (s for s in stories if any(w in s["full_slug"] for w in LIBRARY_WORDS) and not s.get("is_folder")), None)
+# Match on the page's own slug segment and rank by word order, so "block-library" wins over a product
+# page that merely contains "kit" (kit-scrapbooking…; 2026-12-21, PhotoSì gate picked a product page).
+
+
+def lib_rank(s):
+    seg = s["full_slug"].rstrip("/").split("/")[-1]
+    hits = [i for i, w in enumerate(LIBRARY_WORDS) if w in seg]
+    return (min(hits), s["full_slug"].count("/")) if hits else None
+
+
+lib_candidates = sorted((lib_rank(s), s["full_slug"]) for s in stories if not s.get("is_folder") and lib_rank(s))
+lib = slugs.get(args.library_slug) if args.library_slug else (slugs.get(lib_candidates[0][1]) if lib_candidates else None)
 report("PASS" if lib and lib.get("published") else "FAIL", "Block library page exists and is published",
        lib["full_slug"] if lib else "not found")
 if lib and preview:
