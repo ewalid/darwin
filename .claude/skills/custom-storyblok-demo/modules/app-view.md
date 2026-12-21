@@ -42,3 +42,10 @@ Read when the App view module is ticked. Which past demo repo holds a working co
 - Compose Multiplatform (storyblok-kotlin `samples/JetNewsCMP`): real Kotlin UI in the browser, so it can sit in the
   editor with the Bridge; the answer for Android. Needs Java + Android tooling.
 - A prebuilt simulator app with a token setting, outside the editor (refresh on Save).
+
+## Which blocks the app screen offers
+Split section blocks into two block folders: "Sections · app + web" (blocks the native app and the App view draw)
+and "Sections · web only". The app screen's body whitelists only the first; web pages allow both. Never let the
+app body allow the nested-items folder. (2026-12-21: an operator added a nested item block to the app screen and
+got "not supported in the app" rows, with no way to tell from the picker which blocks the app can draw.)
+
