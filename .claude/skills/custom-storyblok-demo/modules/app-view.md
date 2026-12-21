@@ -49,3 +49,15 @@ and "Sections · web only". The app screen's body whitelists only the first; web
 app body allow the nested-items folder. (2026-12-21: an operator added a nested item block to the app screen and
 got "not supported in the app" rows, with no way to tell from the picker which blocks the app can draw.)
 
+## Inline editing (Visual Editor, pre-release Dec 2026)
+Works in demo spaces already: tag a text or image field with `data-blok-f="<field>"` inside the element that
+carries the block's v-editable. Recipe from the SE team's `feat/inline-editing` branch of the default SE starter:
+@storyblok/vue >= 11.5.1 (`editableField`), a `v-field` directive, and cancelling link clicks in the capture
+phase inside the editor. No rich text yet. Clicking a tagged field shows a "<Field> · Edit" toolbar; typing on
+the preview updates the form field. Never tag fields of another story (shared promo, site config).
+
+## Several app screens
+Give the app more than a home: a tab root per tab the demo uses (Home, Crea) plus pushed screens (category,
+promo) at `<market>/app/<slug>`; link a card only when its screen exists (`cdn/links starts_with`). Market
+versions need the master's `group_id` or the gate fails "every master page has a version in each market".
+
