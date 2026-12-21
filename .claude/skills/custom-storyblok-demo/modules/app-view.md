@@ -21,7 +21,11 @@ Read when the App view module is ticked. Which past demo repo holds a working co
   `localhost`** (the built-in browser pane blocks it too: `ERR_BLOCKED_BY_CLIENT`). The relay must be reached over
   https: an ngrok tunnel (send `ngrok-skip-browser-warning` on every fetch; `<img>` can't, so pull frames with
   fetch + blob URLs). The simulator app itself can use `http://127.0.0.1` (no ATS exception needed).
-- **Click-to-edit and scroll on the native picture work** (2026-12-21): the native app reports each block's
+- **Operator's call (2026-12-21): don't stream the simulator into the editor; it is too slow (2–3 frames/s).**
+  Put a web copy of the native app's layout in the iPhone frame (port the SwiftUI views one to one: sizes,
+  colours, fonts, floating tab bar) and show the real app in the simulator beside the browser. The relay
+  keystroke push to the simulator is still worth keeping.
+- (Superseded) Click-to-edit and scroll on the streamed picture worked (2026-12-21): the native app reports each block's
   frame (by `_uid`, normalised to the screen) to the relay, which sends it with each frame; the App view lays
   invisible `v-editable` boxes over the picture, so the editor's own click handling opens the block. Wheel over
   the picture → relay → the app scrolls (`ScrollPosition`, iOS 18). Show the stream inside the iPhone frame at
