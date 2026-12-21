@@ -21,6 +21,11 @@ Read when the App view module is ticked. Which past demo repo holds a working co
   `localhost`** (the built-in browser pane blocks it too: `ERR_BLOCKED_BY_CLIENT`). The relay must be reached over
   https: an ngrok tunnel (send `ngrok-skip-browser-warning` on every fetch; `<img>` can't, so pull frames with
   fetch + blob URLs). The simulator app itself can use `http://127.0.0.1` (no ATS exception needed).
+- **Click-to-edit and scroll on the native picture work** (2026-12-21): the native app reports each block's
+  frame (by `_uid`, normalised to the screen) to the relay, which sends it with each frame; the App view lays
+  invisible `v-editable` boxes over the picture, so the editor's own click handling opens the block. Wheel over
+  the picture → relay → the app scrolls (`ScrollPosition`, iOS 18). Show the stream inside the iPhone frame at
+  the simulator's aspect ratio, so the boxes line up.
 - Write the tunnel URL into a demo-only site-config field as a **draft** (the editor reads drafts), clear it on exit.
 - **Opening a public tunnel needs the operator's explicit OK**: auto mode blocks it, and anyone with the URL can see
   the simulator and post content while it runs. Ask before, not after it fails.

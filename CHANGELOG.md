@@ -6,6 +6,7 @@ Session-level narrative detail lives in `memory.md` (local-only, git-ignored);
 this file is the short, skimmable, **name-free** "what changed and when" record
 that is safe to share with colleagues. Update it alongside any `improve:` commit.
 
+- 2026-12-21: App view module: native app shown in the iPhone frame with click-to-edit and scroll via reported block frames.
 - 2026-12-21: custom demo App view module file: native live preview via relay + https tunnel (editor iframe can't reach localhost), tunnel needs operator OK, SE team alternatives.
 - 2026-12-21: demo gate: block library lookup ranks by the page's own slug word (a product slug with "kit" no longer wins); component/preset paging stops when a page brings nothing new.
 - 2026-12-21 — No countdowns or time budgets in chat or plans unless asked (CLAUDE.md Voice + demo-setup guardrail). demo-setup step 3 now points product/PIM data at the house pattern (mocked in our code, vendor-shaped API routes, simulated integration) instead of designing one.
