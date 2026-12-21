@@ -1,6 +1,6 @@
 # Phase 3 — Parallel build (read once the plan is agreed)
 
-Part of `custom-storyblok-demo`. Agents never read this skill: brief them with `../agent-brief.md`.
+Part of `custom-storyblok-demo`. Builders are `demo-builder` agents (the block contract is in their definition); brief them with `../agent-brief.md`.
 
 ## Parallel build: readiness check, then agents
 
@@ -35,8 +35,10 @@ reference block. Everything else depends on them.
 reference block to copy, the component contract, and what "done" means:
 e.g. listing + detail pages; home blocks; Strata (product stories, search,
 lab); Figma file; redesign layouts or design; presets and screenshots.
-Run the independent reviewer, the responsive gate and the Visual Editor
-checks as separate agents that built nothing.
+Builders are `demo-builder` agents. Run the independent checks (resemblance,
+responsive, Visual Editor, every `hand` checklist line) as a `demo-verifier`
+agent that built nothing, after each wave that finishes a page type and at
+close-out. Run `demo_state.py gate` after every wave.
 
 **4. Keep the single writers with the main thread:** Storyblok schema
 pushes, preset writes and deploys. Agents hand back schema specs; the main

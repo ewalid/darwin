@@ -1,39 +1,33 @@
-# custom-storyblok-demo — brief template for parallel agents
+# custom-storyblok-demo — briefs for parallel agents
 
-Agents never read this skill. Everything they must follow goes in the brief.
-Fill every section; paste the rule text, don't just name the file.
+Builders are `demo-builder` agents and the close-out check is a
+`demo-verifier` agent (`.claude/agents/`). Their definitions carry the block
+contract and the verification rules, so the brief only carries the task.
+Facts come from the handoff, never guesses. Fill every field.
+
+## Builder (`subagent_type: demo-builder`)
 
 ```
 GOAL: <one sentence: what exists when you are done>
-REPO: <absolute path>   SPACE: <id>   SITE: <Vercel URL>
-YOUR FILES (only these; do not edit anything else): <list>
+REPO: <absolute path>   SPACE: <id>   SITE: <Vercel URL>   PREFIX: <x->
+YOUR FILES (only these): <list>
 COPY THIS REFERENCE BLOCK: <component file + schema script section>
-FACTS (from the handoff, not guesses): <prospect, pages, products, copy source>
-
-RULES (pasted from the skill):
-- Component contract, Simple tier: <paste "Two tiers" Simple paragraph>
-- Layout: named Layout option first in General; modifier class
-  `block--layout-<value>` (double dash); default = prospect's look.
-- Every field read with optional chaining; blank add (only `component` +
-  `_uid`) renders an empty state, never a 500.
-- Rich text for body copy; image-or-video media; help text on options;
-  conditional fields via `conditional_settings` on option fields.
-- Mobile-first: designed at 375, 768, 1024, 1440; no horizontal scroll.
-- Assert every scripted edit matched; write generated files in lint format.
-- <any rule specific to this agent's area: Strata, language, presets…>
-
-YOU DO NOT: push schemas to Storyblok, write presets, deploy, commit with
-`git add -A`. Hand back a schema spec (fields, options, help text) and the
-list of files changed; the main thread pushes and deploys.
-
-DONE MEANS: <exact checks, e.g. "lint passes; each layout value renders
-on the block library page at 375 and 1440 with no overflow; screenshots
-attached">
-REPORT: files changed, schema spec, what you checked and how, what you
-did not check.
+FACTS: <prospect, pages, products, copy source, live URLs to mirror>
+AREA RULES: <only what this slice needs beyond the contract: Strata,
+  language/markets, commerce grid… paste the rule text, don't name a file>
+DONE MEANS: <exact checks, e.g. "each layout renders on the block library
+  page at 375 and 1440 with no overflow; blank add renders">
 ```
 
-Reviewer and checker agents get the opposite brief: they built nothing,
-compare against the source (live site or chosen design) or run the
-responsive / Visual Editor checks, and return scored findings with
-measurements.
+## Verifier (`subagent_type: demo-verifier`)
+
+```
+ACCOUNT / SPACE / SITE / PREFIX / REPO: <values>
+MODULES TICKED: <list>
+PROSPECT PAGES TO COMPARE: <page type → live URL → demo URL>
+CHOSEN DESIGN (if redesign module): <link>
+KNOWN LIMITS: <e.g. editor not logged in in the pane>
+```
+
+The verifier returns READY / NOT READY with a table. Fix its FAIL lines in
+one batch, redeploy, and run it again; never edit its findings into PASS.

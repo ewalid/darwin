@@ -9,7 +9,7 @@
   else are left alone and named in the hand-over (2026-12-16: two passes of
   clean-up after access was given, each finding starter leftovers).
 
-Part of `custom-storyblok-demo`. Run `../demo-gate.py` first; it scripts the checks marked (gate) below.
+Part of `custom-storyblok-demo`. Set `demo_state.py phase closeout`, run `demo_state.py gate` (it scripts the checks marked (gate) below), then the `demo-verifier` agent. Set `phase handover` only when both are clean: from then on the Stop hook blocks while the gate FAILs.
 
 **Close-out**
 - **Standard pieces gate (blocking, before the hand-over message).** Check
@@ -36,7 +36,7 @@ Part of `custom-storyblok-demo`. Run `../demo-gate.py` first; it scripts the che
   hard-refresh if you see `page.liquid is missing`)"; what was verified on
   which surface; what was NOT verified (say "Visual Editor not checked by me"
   if the pane was never logged in); live beats left for the operator.
-- **Independent visual reviewer before hand-over (blocking, see
+- **Independent visual reviewer before hand-over = the `demo-verifier` agent** (blocking, see
   "Resemblance gate" in phases/2-standup.md, First five minutes).** A subagent that did not
   build anything compares each page type (home, detail, editorial) to the
   live site at 1440 and 375 and scores it; fix its high/medium items in one batch and re-measure. On the
