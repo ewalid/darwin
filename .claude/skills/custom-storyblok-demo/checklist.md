@@ -62,7 +62,7 @@ Close-out
 - [ ] Figma file for paste-the-link / Flowmotion page generation
 - [ ] Real Shopify development store (else mock catalogue)
 - [ ] Flowmotion automations — `modules/strata.md` "Flowmotion set"
-- [ ] App view (one content API for web, iOS, Android)
+- [ ] App view (one content API for web, iOS, Android): read `modules/app-view.md`
 - [ ] Agentic content operations: two rehearsed prompts, drafts only
 
 ## Gate
