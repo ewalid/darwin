@@ -6,6 +6,7 @@ Session-level narrative detail lives in `memory.md` (local-only, git-ignored);
 this file is the short, skimmable, **name-free** "what changed and when" record
 that is safe to share with colleagues. Update it alongside any `improve:` commit.
 
+- 2026-12-23: Existing custom demos get the known template-fix list applied during the pre-extension audit; storyblok-content greps a local demo repo for those bugs before authoring pages on it.
 - 2026-12-21: App view module: inline editing recipe (v-field / data-blok-f) and multi-screen apps (tab roots, pushed screens, group_id for market versions).
 - 2026-12-21: App view module: app + web / web-only block folders; the app screen only offers what the app draws.
 - 2026-12-21: App view module: web copy of the native layout in the editor, real app in the simulator; streaming dropped as too slow.

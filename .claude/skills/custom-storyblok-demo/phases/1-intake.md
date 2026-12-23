@@ -26,6 +26,11 @@ batched turn as the other human-gated questions:
   Fix the gap across the whole block library in one pass (schema + renderer +
   in-place content migration, drafts saved as drafts), not in the one block
   the operator happened to open.
+  **The known template-fix list in local `memory.md` is part of that audit.**
+  A fix added to the list after a demo was built does not reach that demo: a
+  dead-href Button bug was on the list from 2026-11-30 and still live in a
+  September demo on 2026-12-23. Grep the repo for each listed bug and apply
+  every one that still reproduces, in that pass.
 
 The shape: **the human-gated bits go up front** (a starter template choice
 and, if that template needs a pre-seeded CMS space, its creation — Darwin

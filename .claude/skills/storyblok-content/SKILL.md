@@ -98,6 +98,13 @@ say so and route there. Authoring content cannot invent a renderer.
 Rebranding, folder architecture, site-config copies, Dimensions clones,
 and fake experiment charts **are** this skill.
 
+**Authoring pages on a custom demo whose repo is cloned locally:** before
+the write, grep that repo for the known template bugs in local `memory.md`
+(the custom-storyblok-demo Path A list). Content renders through those
+components, so a still-present bug breaks the page you build: buttons with
+no href, for one (2026-12-23). Report what you find and offer the frontend
+fix. Do not work around it in content.
+
 **MCP first, Management API (`storyblok.env`) second, CLI third.** MCP
 has no `updateSpace` — language codes and Dimensions folder mapping are
 **UI** (Settings → Internationalization / Dimensions). Folders, stories,
