@@ -137,3 +137,18 @@ descriptions.
   publish rights returns 422 "not allowed to publish at this workflow stage".
   Save it as a draft, never move the stage in a script, and name it in the
   hand-over: someone may have set it on purpose (2026-12-16).
+
+- **FlowMotion flows that touch Storyblok (2026-12-29).** Three traps:
+  - Credentials pinned by id: `newCredential('Name', '<id>')`, then read the
+    flow back. With a name alone the platform attaches any Storyblok
+    credential it can see, including a colleague's. HTTP Request nodes get
+    none: set theirs with `setNodeCredential`.
+  - No node-level retry on a step that writes several items. Items run in
+    parallel, the API allows about 6 requests per second, and the retry
+    repeats the whole batch: "slug already taken", or duplicate comments. Use
+    a loop of one with retry inside, or HTTP batching without retry. Test
+    every variant more than once: this fails at random.
+  - The Storyblok list node returns 25 results and has no paging option. Use
+    an HTTP Request with `per_page=100` when more are possible.
+  - Clear a flow's comment with `DELETE /discussions/<id>/comments/<id>`
+    (no `/stories/` in the path). Ship a reset script with each flow demo.

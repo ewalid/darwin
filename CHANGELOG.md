@@ -6,6 +6,7 @@ Session-level narrative detail lives in `memory.md` (local-only, git-ignored);
 this file is the short, skimmable, **name-free** "what changed and when" record
 that is safe to share with colleagues. Update it alongside any `improve:` commit.
 
+- 2026-12-29: FlowMotion rules for Storyblok flows: credentials pinned by id, no batch retry on writes, list node stops at 25, reset script per flow demo.
 - 2026-12-28: process-customer on a new account; Notion Accounts DB row created; brief local-only.
 - 2026-12-23: Existing custom demos get the known template-fix list applied during the pre-extension audit; storyblok-content greps a local demo repo for those bugs before authoring pages on it.
 - 2026-12-21: App view module: inline editing recipe (v-field / data-blok-f) and multi-screen apps (tab roots, pushed screens, group_id for market versions).
